@@ -49,8 +49,16 @@
       min-height: 100vh;
     }
 
-    /* Paper de la carta amb textura càlida i marc daurat */
+    /* Paper de la carta amb proporció A4 real (210 / 297) en vista prèvia */
     .letter-paper {
+      aspect-ratio: 210 / 297;
+      width: 100%;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       background: linear-gradient(175deg, #fffdf8 0%, #fcf7e8 55%, #f5ebd0 100%);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.45),
@@ -83,11 +91,11 @@
       cursor: pointer;
     }
 
-    /* Configuració d'impressió neta en 1 sol full A4 */
+    /* Configuració d'impressió exacta en 1 sol full A4 ocupant tota la pàgina */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 7mm;
+        margin: 6mm;
       }
 
       html, body {
@@ -95,8 +103,9 @@
         background-image: none !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
+        width: 198mm !important;
+        height: 285mm !important;
+        overflow: hidden !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -105,20 +114,70 @@
         display: none !important;
       }
 
+      main {
+        display: block !important;
+        width: 198mm !important;
+        max-width: 198mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
       #print-wrapper {
-        width: 100% !important;
-        max-width: 100% !important;
+        width: 198mm !important;
+        max-width: 198mm !important;
+        height: 285mm !important;
         margin: 0 !important;
         padding: 0 !important;
       }
 
       .letter-paper {
+        aspect-ratio: auto !important;
+        width: 198mm !important;
+        max-width: 198mm !important;
+        height: 285mm !important;
+        max-height: 285mm !important;
         box-shadow: none !important;
         border: 2px solid #c9a236 !important;
-        border-radius: 12px !important;
-        padding: 16px 22px !important;
-        page-break-inside: avoid;
-        break-inside: avoid;
+        border-radius: 14px !important;
+        padding: 12mm 14mm !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      /* Escalem lleugerament tipografies en impressió perquè ompli el full A4 amb equilibri sense saltar a 2a pàgina */
+      .letter-paper header h2 {
+        font-size: 25pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .letter-paper .letter-body-text {
+        font-size: 14.5pt !important;
+        line-height: 1.45 !important;
+      }
+
+      .letter-paper .crown-print-box {
+        width: 66mm !important;
+        height: 76mm !important;
+      }
+
+      .letter-paper .wish-card {
+        padding: 3.5mm 4.5mm !important;
+      }
+
+      .letter-paper .wish-text {
+        font-size: 14pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .letter-paper footer {
+        font-size: 12.5pt !important;
+        line-height: 1.38 !important;
       }
     }
   </style>
@@ -129,19 +188,15 @@
   <header class="no-print sticky top-0 z-30 border-b border-gold/30 bg-royalNight/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
       <div class="flex items-center gap-3.5">
-        <!-- Logotip SVG transparent fidel al de l'Associació de Veïns Estació de França - Can Mulà -->
         <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/45 bg-royalDeep/90 p-1 shadow-md">
           <svg viewBox="0 0 300 295" class="h-full w-full text-white" fill="currentColor" aria-label="Associació de Veïns Estació de França Can Mulà">
             <defs>
               <path id="header-arc-top" d="M 38,162 A 112,112 0 1,1 262,162" />
             </defs>
-            <!-- Arc exterior superior -->
             <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Text curvat superior -->
             <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
               <textPath href="#header-arc-top" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
             </text>
-            <!-- Locomotora de vapor central -->
             <g transform="translate(86, 86) scale(0.85)">
               <circle cx="52" cy="14" r="11" />
               <circle cx="67" cy="11" r="14" />
@@ -152,7 +207,6 @@
               <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
               <rect x="94" y="34" width="34" height="42" />
               <rect x="90" y="30" width="42" height="5" rx="2" />
-              <!-- Finestra cabina en to fosc -->
               <rect x="102" y="42" width="18" height="16" fill="#132046" />
               <rect x="28" y="76" width="106" height="6" />
               <polygon points="32,82 14,104 32,104" />
@@ -166,10 +220,8 @@
               <rect x="128" y="88" width="10" height="4" />
               <rect x="136" y="84" width="4" height="12" />
             </g>
-            <!-- Textos inferiors rectes -->
             <text x="150" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
             <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">CAN MULÀ</text>
-            <!-- Línies laterals i arc inferior amb detall floral -->
             <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
             <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -200,7 +252,7 @@
     </div>
   </header>
 
-  <!-- Missatge informatiu en pantalla (sense alert) -->
+  <!-- Missatge informatiu en pantalla -->
   <div id="status-banner" class="no-print mx-auto mt-3 hidden max-w-6xl px-4 sm:px-6">
     <div id="status-banner-box" class="flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg">
       <span id="status-banner-text"></span>
@@ -210,7 +262,7 @@
     </div>
   </div>
 
-  <!-- Cos principal: Formulari gran per a mòbil + Vista prèvia de la Carta -->
+  <!-- Cos principal: Formulari gran per a mòbil + Vista prèvia A4 de la Carta -->
   <main class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-start">
 
     <!-- COLUMNA 1: FORMULARI AMB REQUADRES GRANS I TÀCTILS -->
@@ -250,7 +302,6 @@
                 </svg>
               </span>
               <span class="font-display text-sm font-extrabold text-white">Melcior</span>
-              <span class="mt-0.5 text-[11px] font-medium text-amber-200/80"></span>
             </button>
 
             <!-- Rei Gaspar -->
@@ -265,7 +316,6 @@
                 </svg>
               </span>
               <span class="font-display text-sm font-extrabold text-white">Gaspar</span>
-              <span class="mt-0.5 text-[11px] font-medium text-emerald-200/80"></span>
             </button>
 
             <!-- Rei Baltasar -->
@@ -280,7 +330,6 @@
                 </svg>
               </span>
               <span class="font-display text-sm font-extrabold text-white">Baltasar</span>
-              <span class="mt-0.5 text-[11px] font-medium text-rose-200/80"></span>
             </button>
 
             <!-- Tots tres Reis -->
@@ -362,7 +411,7 @@
           </div>
         </div>
 
-        <!-- 3. FOTOGRAFIA AMB SILUETA DE CORONA ÀMPLIA I CONTROLS DE ZOOM I ENQUADRAMENT (SENSE SELECTOR DE MARC) -->
+        <!-- 3. FOTOGRAFIA AMB SILUETA DE CORONA ALARGADA I CONTROLS DE ZOOM I ENQUADRAMENT -->
         <div class="rounded-3xl border-2 border-gold/30 bg-royalNight/85 p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2">
             <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
@@ -378,42 +427,42 @@
           </div>
 
           <div class="mt-3 flex flex-col items-center gap-4 sm:flex-row">
-            <!-- Miniatura amb perfil de corona àmplia -->
-            <div class="crown-photo-wrap flex h-28 w-32 shrink-0 items-center justify-center">
-              <svg viewBox="0 0 260 215" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
+            <!-- Miniatura amb perfil de corona més alta i allargada -->
+            <div class="crown-photo-wrap flex h-36 w-32 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 260 295" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
                 <defs>
                   <clipPath id="mini-crown-clip">
-                    <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" />
+                    <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
                   </clipPath>
                 </defs>
-                <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" fill="#132046" />
+                <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" fill="#132046" />
                 <g clip-path="url(#mini-crown-clip)">
                   <image
                     id="mini-foto-img"
                     href=""
                     x="0"
-                    y="15"
+                    y="20"
                     width="260"
-                    height="195"
+                    height="268"
                     preserveAspectRatio="xMidYMid slice"
                     class="hidden"
                   />
                 </g>
                 <g id="mini-foto-placeholder">
-                  <text x="130" y="132" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18" font-weight="600">
+                  <text x="130" y="172" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18" font-weight="600">
                     Sense foto
                   </text>
                 </g>
                 <path
-                  d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                  d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
                   fill="none"
                   stroke="#d4af37"
                   stroke-width="6.5"
                   stroke-linejoin="round"
                 />
-                <circle cx="10" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
-                <circle cx="130" cy="15" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
-                <circle cx="250" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                <circle cx="10" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                <circle cx="130" cy="16" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                <circle cx="250" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
               </svg>
             </div>
 
@@ -498,8 +547,8 @@
                 <input
                   type="range"
                   id="foto-pos-y"
-                  min="-80"
-                  max="80"
+                  min="-90"
+                  max="90"
                   value="0"
                   class="w-full"
                 />
@@ -590,26 +639,26 @@
           </div>
         </div>
 
-        <!-- BOTÓ GRAN D'IMPRESSIÓ / DESAR EN PDF -->
+        <!-- BOTÓ GRAN VERMELL D'IMPRESSIÓ / DESAR EN PDF -->
         <div class="pt-2">
           <button
             type="button"
             id="btn-imprimir"
-            class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/60 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-5 text-lg font-extrabold text-white shadow-xl shadow-rose-950/50 transition hover:brightness-110 active:scale-[0.99]"
+            class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/70 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-5 text-lg font-extrabold text-white shadow-xl shadow-rose-950/60 transition hover:brightness-110 active:scale-[0.99]"
           >
-            <svg class="h-7 w-7 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="h-7 w-7 shrink-0 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
-            <span>Imprimir o Desar en PDF</span>
+            <span>PDF de record i Enviar als Reis Mags</span>
           </button>
           <p class="mt-2.5 text-center text-xs text-slate-300">
-            Al prémer, selecciona <strong>“Desar com a PDF”</strong> o la impressora de l'esdeveniment.
+            Al prémer, selecciona <strong>“Desar com a PDF”</strong> (format A4, 1 full) o la impressora.
           </p>
         </div>
       </form>
     </section>
 
-    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA -->
+    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA EN PROPORCIÓ A4 -->
     <section
       id="print-wrapper"
       aria-label="Vista prèvia de la carta"
@@ -618,49 +667,49 @@
       <div class="no-print mb-3 flex items-center justify-between px-1">
         <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goldLight">
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-          Vista prèvia en temps real
+          Vista prèvia en proporció A4
         </span>
-        <span class="text-xs text-slate-300">Format A4 preparat per imprimir</span>
+        <span class="text-xs text-slate-300">1 full A4 complet (210 × 297 mm)</span>
       </div>
 
-      <!-- FULL DE LA CARTA -->
+      <!-- FULL DE LA CARTA EN PROPORCIÓ A4 -->
       <article
         id="carta-documento"
-        class="letter-paper relative overflow-hidden rounded-3xl p-6 text-slate-900 sm:p-8"
+        class="letter-paper relative overflow-hidden rounded-3xl p-5 text-slate-900 sm:p-7"
       >
         <!-- Marcs ornamentals interiors -->
         <div class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-600/35"></div>
         <div class="pointer-events-none absolute inset-4 rounded-xl border border-amber-500/20"></div>
 
         <!-- Capçalera Reial de la Carta -->
-        <header class="relative z-10 border-b-2 border-amber-700/25 pb-4 text-center">
-          <div class="mx-auto mb-1.5 flex items-center justify-center gap-3 text-amber-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <header class="relative z-10 border-b-2 border-amber-700/25 pb-3 text-center">
+          <div class="mx-auto mb-1 flex items-center justify-center gap-3 text-amber-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
             </svg>
-            <svg class="h-7 w-7 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="h-6 w-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 1.5l2.75 6.35L21.5 9l-5 4.55L17.85 20.5 12 16.95 6.15 20.5 7.5 13.55 2.5 9l6.75-1.15L12 1.5z"/>
             </svg>
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
             </svg>
           </div>
 
-          <p class="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-xs">
+          <p class="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-xs">
             Estació de França de Mollet · Nit Màgica de Reis
           </p>
 
-          <h2 id="prev-titol-rei" class="mt-1 font-display text-2xl font-extrabold text-royalNight sm:text-[26px]">
+          <h2 id="prev-titol-rei" class="mt-0.5 font-display text-xl font-extrabold text-royalNight sm:text-2xl">
             Estimat Rei Melcior,
           </h2>
         </header>
 
-        <!-- Cos de la Carta -->
-        <div class="relative z-10 mt-5 space-y-4 font-letter text-lg leading-relaxed text-slate-800 sm:text-xl">
+        <!-- Cos Central de la Carta -->
+        <div class="letter-body-text relative z-10 my-auto space-y-3 py-2 font-letter text-base leading-snug text-slate-800 sm:text-lg">
 
-          <!-- Salutació + Fotografia dins de Corona Reial àmplia -->
-          <div class="flex flex-col-reverse items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div class="w-full flex-1 space-y-2.5">
+          <!-- Salutació + Fotografia dins de Corona Reial ALLARGADA per veure bé tota la cara -->
+          <div class="flex flex-col-reverse items-center gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="w-full flex-1 space-y-2">
               <p class="font-bold text-royalNight">
                 Estimats Reis d'Orient,
               </p>
@@ -672,14 +721,13 @@
               </p>
             </div>
 
-            <!-- Contenidor amb forma de Corona Reial àmplia i generosa perquè la cara i la foto es vegin perfectament -->
+            <!-- Contenidor amb forma de Corona Reial ALLARGADA verticalment -->
             <div class="crown-photo-wrap shrink-0">
-              <div class="relative h-48 w-56 sm:h-52 sm:w-60">
-                <svg viewBox="0 0 260 215" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
+              <div class="crown-print-box relative h-60 w-52 sm:h-64 sm:w-56">
+                <svg viewBox="0 0 260 295" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
                   <defs>
-                    <!-- Perfil de corona ample perquè no retalli la cara -->
                     <clipPath id="carta-crown-clip">
-                      <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" />
+                      <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
                     </clipPath>
                     <linearGradient id="crown-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stop-color="#f5d773" />
@@ -688,197 +736,187 @@
                     </linearGradient>
                   </defs>
 
-                  <!-- Fons càlid interior de la corona -->
                   <path
-                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
                     fill="#f8edd1"
                   />
 
-                  <!-- Imatge pujada amb transformació controlada pels sliders de Zoom, X i Y -->
                   <g clip-path="url(#carta-crown-clip)">
                     <image
                       id="prev-foto-img"
                       href=""
                       x="0"
-                      y="15"
+                      y="20"
                       width="260"
-                      height="195"
+                      height="268"
                       preserveAspectRatio="xMidYMid slice"
                       class="hidden"
                     />
                   </g>
 
-                  <!-- Contingut quan encara no s'ha pujat foto -->
                   <g id="prev-foto-vacio">
-                    <circle cx="130" cy="122" r="24" fill="#e9d5a1" opacity="0.75" />
+                    <circle cx="130" cy="164" r="26" fill="#e9d5a1" opacity="0.75" />
                     <path
-                      d="M121 117h3l2-3h8l2 3h3a2 2 0 012 2v9a2 2 0 01-2 2h-18a2 2 0 01-2-2v-9a2 2 0 012-2zm9 9a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
+                      d="M121 159h3l2-3h8l2 3h3a2 2 0 012 2v9a2 2 0 01-2 2h-18a2 2 0 01-2-2v-9a2 2 0 012-2zm9 9a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
                       fill="#8c5a18"
                     />
-                    <text x="130" y="162" text-anchor="middle" fill="#6e1625" font-family="Inter, sans-serif" font-size="13" font-weight="700">
+                    <text x="130" y="208" text-anchor="middle" fill="#6e1625" font-family="Inter, sans-serif" font-size="14" font-weight="700">
                       La teva foto aquí
                     </text>
                   </g>
 
-                  <!-- Marc exterior daurat i granat en perfil de corona -->
                   <path
-                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
                     fill="none"
                     stroke="url(#crown-gold-grad)"
                     stroke-width="7"
                     stroke-linejoin="round"
                   />
                   <path
-                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
                     fill="none"
                     stroke="#6e1625"
                     stroke-width="1.6"
                     stroke-linejoin="round"
                   />
 
-                  <!-- Base ornamental de la corona -->
                   <path
-                    d="M 26,176 Q 130,194 234,176"
+                    d="M 24,254 Q 130,272 236,254"
                     fill="none"
                     stroke="#6e1625"
                     stroke-width="2"
                     stroke-linecap="round"
                   />
 
-                  <!-- Perles / Joies a les puntes de la corona -->
-                  <circle cx="10" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
-                  <circle cx="130" cy="15" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
-                  <circle cx="250" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                  <circle cx="10" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                  <circle cx="130" cy="16" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                  <circle cx="250" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
                 </svg>
               </div>
             </div>
           </div>
 
           <!-- ELS 3 REQUADRES DE REGALS A LA CARTA -->
-          <div class="space-y-2.5 pt-1">
-            <h3 class="text-center font-display text-xs font-extrabold uppercase tracking-widest text-burgundy sm:text-sm">
+          <div class="space-y-2 pt-1">
+            <h3 class="text-center font-display text-[11px] font-extrabold uppercase tracking-widest text-burgundy sm:text-xs">
               Els meus 3 desitjos per a aquesta Nit de Reis
             </h3>
 
             <!-- Requadre Regal 1 -->
-            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
                 1
               </span>
-              <p id="prev-regal-1" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+              <p id="prev-regal-1" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
                 El meu primer desig...
               </p>
             </div>
 
             <!-- Requadre Regal 2 -->
-            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
                 2
               </span>
-              <p id="prev-regal-2" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+              <p id="prev-regal-2" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
                 El meu segon desig...
               </p>
             </div>
 
             <!-- Requadre Regal 3 -->
-            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
                 3
               </span>
-              <p id="prev-regal-3" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+              <p id="prev-regal-3" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
                 El meu tercer desig...
               </p>
             </div>
           </div>
+        </div>
 
-          <!-- PEU DE CARTA, SEGELL DE L'ASSOCIACIÓ I SIGNATURA FIXA -->
-          <footer class="mt-4 border-t-2 border-amber-700/25 pt-3.5">
-            <p class="italic text-slate-800">
-             Us deixarem beguda, i menjar per als camells.<br>Moltes gràcies per portar la màgia d'Orient!<br>La pots entregar directament al patge resal el dia 18 a les 18.00 a la plaça Francesc Macià, 70 de Mollet del Vallès.
-            </p>
+        <!-- PEU DE CARTA, SEGELL DE L'ASSOCIACIÓ I SIGNATURA FIXA -->
+        <footer class="relative z-10 border-t-2 border-amber-700/25 pt-2.5 font-letter text-sm leading-snug text-slate-800 sm:text-base">
+          <p class="italic text-slate-800">
+            Us deixarem beguda i menjar per als camells. Moltes gràcies per portar la màgia d'Orient!<br>
+            La pots entregar directament al Patge Reial el divendres 18 de desembre a les 18.00 h a la plaça Francesc Macià, 70 de Mollet del Vallès.
+          </p>
 
-            <div class="mt-3.5 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-              <!-- Segell oficial transparent de l'Associació de Veïns Estació de França - Can Mulà -->
-              <div class="flex items-center gap-3">
-                <div class="h-24 w-24 shrink-0 text-burgundy">
-                  <svg viewBox="0 0 300 295" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França Can Mulà">
-                    <defs>
-                      <path id="carta-seal-arc" d="M 38,162 A 112,112 0 1,1 262,162" />
-                    </defs>
-                    <!-- Arc exterior superior -->
-                    <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-                    <!-- Text curvat superior -->
-                    <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
-                      <textPath href="#carta-seal-arc" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
-                    </text>
-                    <!-- Locomotora de vapor -->
-                    <g transform="translate(86, 86) scale(0.85)">
-                      <circle cx="52" cy="14" r="11" />
-                      <circle cx="67" cy="11" r="14" />
-                      <circle cx="83" cy="13" r="9" />
-                      <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
-                      <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
-                      <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
-                      <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
-                      <rect x="94" y="34" width="34" height="42" />
-                      <rect x="90" y="30" width="42" height="5" rx="2" />
-                      <rect x="102" y="42" width="18" height="16" fill="#fcf7e8" />
-                      <rect x="28" y="76" width="106" height="6" />
-                      <polygon points="32,82 14,104 32,104" />
-                      <line x1="25" y1="88" x2="25" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
-                      <line x1="20" y1="94" x2="20" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
-                      <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
-                      <circle cx="52" cy="94" r="4.5" />
-                      <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
-                      <circle cx="96" cy="94" r="4.5" />
-                      <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
-                      <rect x="128" y="88" width="10" height="4" />
-                      <rect x="136" y="84" width="4" height="12" />
-                    </g>
-                    <!-- Textos inferiors -->
-                    <text x="150" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
-                    <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">CAN MULÀ</text>
-                    <!-- Línies laterals i arc inferior amb fulles -->
-                    <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                    <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                    <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                    <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
-                    <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
-                    <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
-                    <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
-                  </svg>
-                </div>
-
-                <div class="font-sans text-[11px] leading-snug text-royalNight">
-                  <p class="font-extrabold uppercase tracking-wider text-burgundy">Segell Oficial Reis d'Orient</p>
-                  <p class="font-bold">Associació de Veïns</p>
-                  <p class="font-semibold text-amber-950">Estació de França · Can Mulà</p>
-                </div>
+          <div class="mt-2.5 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-amber-700/30 bg-white/75 p-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <!-- Segell i nom de l'Associació alineats a l'esquerra sense menció a Can Mulà -->
+            <div class="flex items-center gap-3">
+              <div class="h-16 w-16 shrink-0 text-burgundy sm:h-[4.5rem] sm:w-[4.5rem]">
+                <svg viewBox="0 0 300 285" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França de Mollet">
+                  <defs>
+                    <path id="carta-seal-arc" d="M 38,162 A 112,112 0 1,1 262,162" />
+                  </defs>
+                  <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                  <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
+                    <textPath href="#carta-seal-arc" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
+                  </text>
+                  <g transform="translate(86, 86) scale(0.85)">
+                    <circle cx="52" cy="14" r="11" />
+                    <circle cx="67" cy="11" r="14" />
+                    <circle cx="83" cy="13" r="9" />
+                    <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
+                    <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
+                    <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
+                    <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
+                    <rect x="94" y="34" width="34" height="42" />
+                    <rect x="90" y="30" width="42" height="5" rx="2" />
+                    <rect x="102" y="42" width="18" height="16" fill="#fcf7e8" />
+                    <rect x="28" y="76" width="106" height="6" />
+                    <polygon points="32,82 14,104 32,104" />
+                    <line x1="25" y1="88" x2="25" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                    <line x1="20" y1="94" x2="20" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                    <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                    <circle cx="52" cy="94" r="4.5" />
+                    <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                    <circle cx="96" cy="94" r="4.5" />
+                    <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
+                    <rect x="128" y="88" width="10" height="4" />
+                    <rect x="136" y="84" width="4" height="12" />
+                  </g>
+                  <text x="150" y="220" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+                  <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="currentColor">MOLLET DEL VALLÈS</text>
+                  <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
+                  <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
+                  <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
+                  <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
+                </svg>
               </div>
 
-              <!-- Signatura fixa -->
-              <div class="text-center sm:text-right">
-                <p class="font-display text-[11px] font-bold uppercase tracking-wider text-amber-900/90">
-                  Amb molta il·lusió, des de l'Estació de França de Mollet
-                </p>
-                <p id="prev-firma" class="mt-0.5 font-letter text-2xl font-bold text-burgundy sm:text-3xl">
-                  El teu nom
-                </p>
+              <div class="font-sans text-[10px] leading-snug text-royalNight">
+                <p class="font-extrabold uppercase tracking-wider text-burgundy">Segell Oficial Reis d'Orient</p>
+                <p class="font-bold">Associació de Veïns</p>
+                <p class="font-semibold text-amber-950">Estació de França · Mollet del Vallès</p>
               </div>
             </div>
-          </footer>
 
-        </div>
+            <!-- Signatura alineada a la dreta -->
+            <div class="border-t border-amber-700/20 pt-2 text-center sm:border-t-0 sm:pt-0 sm:text-right">
+              <p class="font-display text-[10px] font-bold uppercase tracking-wider text-amber-900/90">
+                Signatura
+              </p>
+              <p id="prev-firma" class="mt-0.5 font-letter text-xl font-bold text-burgundy sm:text-2xl">
+                El teu nom
+              </p>
+            </div>
+          </div>
+        </footer>
+
       </article>
 
-      <!-- Segon botó d'impressió sota la vista prèvia per comoditat al mòbil -->
-      <div class="no-print mt-5">
+      <!-- Segon botó vermell d'impressió sota la vista prèvia per comoditat al mòbil -->
+      <div class="no-print mx-auto mt-5 max-w-[560px]">
         <button
           type="button"
           id="btn-imprimir-bottom"
-          class="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-gold to-amber-500 px-6 py-4 text-base font-extrabold text-royalNight shadow-lg transition hover:brightness-105 active:scale-[0.99]"
+          class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/70 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-4 text-base font-extrabold text-white shadow-xl shadow-rose-950/60 transition hover:brightness-110 active:scale-[0.99]"
         >
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="h-6 w-6 shrink-0 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
           <span>PDF de record i Enviar als Reis Mags</span>
@@ -897,11 +935,9 @@
     (function () {
       'use strict';
 
-      // Estat inicial
       let reiSeleccionat = 'Melcior';
       let comportamentSeleccionat = 'Molt bé';
 
-      // Referències del DOM
       const reiButtons = document.querySelectorAll('.rei-card');
       const compButtons = document.querySelectorAll('.comp-card');
 
@@ -965,7 +1001,6 @@
         banner.classList.add('hidden');
       });
 
-      // Selecció dels Reis d'Orient
       reiButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           reiButtons.forEach((b) => b.classList.remove('selected'));
@@ -975,7 +1010,6 @@
         });
       });
 
-      // Selecció de comportament
       compButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           compButtons.forEach((b) => b.classList.remove('selected'));
@@ -985,9 +1019,6 @@
         });
       });
 
-      /**
-       * Aplica el zoom i desplaçament X/Y a la imatge SVG dins la corona
-       */
       function aplicarAjustFoto() {
         const zoom = Number(fotoZoomInput.value) || 100;
         const posX = Number(fotoPosXInput.value) || 0;
@@ -1011,19 +1042,16 @@
           fotoYVal.textContent = 'Centre';
         }
 
-        // Centre geomètric del viewBox 260x215 (centre útil ~ 130, 112)
+        // Centre geomètric del viewBox 260x295 (centre útil ~ 130, 155)
         const scale = zoom / 100;
         const cx = 130;
-        const cy = 112;
+        const cy = 155;
         const transformStr = `translate(${posX}, ${posY}) translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})`;
 
         prevFotoImg.setAttribute('transform', transformStr);
         miniFotoImg.setAttribute('transform', transformStr);
       }
 
-      /**
-       * Actualitza tots els textos de la carta en temps real
-       */
       function actualizarVistaPrevia() {
         const nom = nomInput.value.trim();
         const edat = edatInput.value.trim();
@@ -1060,9 +1088,6 @@
         aplicarAjustFoto();
       }
 
-      /**
-       * Estableix o neteja la imatge dins les corones
-       */
       function establirFoto(dataUrl) {
         if (dataUrl) {
           prevFotoImg.setAttribute('href', dataUrl);
@@ -1163,7 +1188,7 @@
 
       function llancarImpressio() {
         actualizarVistaPrevia();
-        mostrarAvis('Preparant la carta en format A4 per imprimir o desar en PDF...', 'info');
+        mostrarAvis('Preparant la carta en 1 sol full A4 per desar en PDF o imprimir...', 'info');
         window.setTimeout(() => {
           try {
             window.print();
@@ -1176,7 +1201,6 @@
       btnImprimir.addEventListener('click', llancarImpressio);
       btnImprimirBottom.addEventListener('click', llancarImpressio);
 
-      // Inicialització
       actualizarVistaPrevia();
     })();
   </script>
