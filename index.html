@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta als Reis d'Orient — Estació de França de Mollet</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografies elegants i molt llegibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+            letter: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            royalNight: '#0b132b',
+            royalDeep: '#132046',
+            burgundy: '#6e1625',
+            burgundyDark: '#470c17',
+            gold: '#d4af37',
+            goldLight: '#f6dc84',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fons nocturn màgic per a la interfície d'esdeveniment */
+    body {
+      background-color: #0b132b;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(110, 22, 37, 0.32) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(29, 78, 216, 0.22) 0%, transparent 55%);
+      min-height: 100vh;
+    }
+
+    /* Paper de la carta amb textura càlida i marc daurat */
+    .letter-paper {
+      background: linear-gradient(175deg, #fffdf8 0%, #fcf7e8 55%, #f5ebd0 100%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 36px rgba(180, 140, 45, 0.12);
+    }
+
+    /* Ombra suau per a la silueta de corona reial */
+    .crown-photo-wrap {
+      filter: drop-shadow(0 8px 18px rgba(110, 22, 37, 0.24));
+    }
+
+    /* Targetes tàctils seleccionables per als Reis i comportament */
+    .option-card {
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .option-card.selected {
+      border-color: #f6dc84;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(110, 22, 37, 0.48));
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45), 0 8px 18px rgba(0, 0, 0, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Estil personalitzat per als sliders tàctils */
+    input[type="range"] {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      accent-color: #f6dc84;
+      cursor: pointer;
+    }
+
+    /* Configuració d'impressió neta en 1 sol full A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 7mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .letter-paper {
+        box-shadow: none !important;
+        border: 2px solid #c9a236 !important;
+        border-radius: 12px !important;
+        padding: 16px 22px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- Capçalera superior amb el logotip transparent en blanc de l'Associació -->
+  <header class="no-print sticky top-0 z-30 border-b border-gold/30 bg-royalNight/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div class="flex items-center gap-3.5">
+        <!-- Logotip SVG transparent fidel al de l'Associació de Veïns Estació de França - Can Mulà -->
+        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/45 bg-royalDeep/90 p-1 shadow-md">
+          <svg viewBox="0 0 300 295" class="h-full w-full text-white" fill="currentColor" aria-label="Associació de Veïns Estació de França Can Mulà">
+            <defs>
+              <path id="header-arc-top" d="M 38,162 A 112,112 0 1,1 262,162" />
+            </defs>
+            <!-- Arc exterior superior -->
+            <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Text curvat superior -->
+            <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
+              <textPath href="#header-arc-top" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
+            </text>
+            <!-- Locomotora de vapor central -->
+            <g transform="translate(86, 86) scale(0.85)">
+              <circle cx="52" cy="14" r="11" />
+              <circle cx="67" cy="11" r="14" />
+              <circle cx="83" cy="13" r="9" />
+              <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
+              <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
+              <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
+              <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
+              <rect x="94" y="34" width="34" height="42" />
+              <rect x="90" y="30" width="42" height="5" rx="2" />
+              <!-- Finestra cabina en to fosc -->
+              <rect x="102" y="42" width="18" height="16" fill="#132046" />
+              <rect x="28" y="76" width="106" height="6" />
+              <polygon points="32,82 14,104 32,104" />
+              <line x1="25" y1="88" x2="25" y2="104" stroke="#132046" stroke-width="2.5" />
+              <line x1="20" y1="94" x2="20" y2="104" stroke="#132046" stroke-width="2.5" />
+              <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+              <circle cx="52" cy="94" r="4.5" />
+              <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+              <circle cx="96" cy="94" r="4.5" />
+              <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
+              <rect x="128" y="88" width="10" height="4" />
+              <rect x="136" y="84" width="4" height="12" />
+            </g>
+            <!-- Textos inferiors rectes -->
+            <text x="150" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+            <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">CAN MULÀ</text>
+            <!-- Línies laterals i arc inferior amb detall floral -->
+            <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
+            <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
+            <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
+            <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="font-display text-base font-bold tracking-wide text-goldLight sm:text-xl">
+            Carta als Reis d'Orient
+          </h1>
+          <p class="text-xs font-medium text-amber-200/90 sm:text-sm">
+            Estació de França de Mollet · Associació de Veïns
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="btn-reiniciar"
+        class="rounded-2xl border border-slate-500 bg-slate-800/90 px-4 py-2.5 text-xs font-bold text-slate-100 transition hover:border-gold hover:bg-slate-700 active:scale-[0.98] sm:text-sm"
+      >
+        Esborrar tot
+      </button>
+    </div>
+  </header>
+
+  <!-- Missatge informatiu en pantalla (sense alert) -->
+  <div id="status-banner" class="no-print mx-auto mt-3 hidden max-w-6xl px-4 sm:px-6">
+    <div id="status-banner-box" class="flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg">
+      <span id="status-banner-text"></span>
+      <button type="button" id="close-banner" class="ml-4 rounded-lg bg-black/25 px-3 py-1 text-xs font-bold">
+        Tancar
+      </button>
+    </div>
+  </div>
+
+  <!-- Cos principal: Formulari gran per a mòbil + Vista prèvia de la Carta -->
+  <main class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-start">
+
+    <!-- COLUMNA 1: FORMULARI AMB REQUADRES GRANS I TÀCTILS -->
+    <section
+      aria-label="Formulari de la carta"
+      class="no-print space-y-6 rounded-3xl border-2 border-gold/30 bg-royalDeep/90 p-5 shadow-2xl sm:p-7 lg:col-span-6"
+    >
+      <div class="border-b border-gold/20 pb-4">
+        <span class="inline-block rounded-full border border-gold/40 bg-burgundy/70 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-goldLight">
+          Esdeveniment Reis d'Orient
+        </span>
+        <h2 class="mt-2.5 font-display text-xl font-bold text-white sm:text-2xl">
+          Omple la teva Carta Màgica
+        </h2>
+        <p class="mt-1 text-sm text-slate-300">
+          Tria el teu Rei favorit, posa la teva foto dins la corona i escriu els teus 3 desitjos.
+        </p>
+      </div>
+
+      <form id="carta-form" class="space-y-6" novalidate>
+
+        <!-- 1. SELECCIÓ VISUAL DELS 3 REIS MAGS + OPCIÓ TOTS TRES REIS -->
+        <div>
+          <label class="mb-2.5 block text-sm font-bold uppercase tracking-wider text-goldLight">
+            1. Tria el teu Rei Mag *
+          </label>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="Tria el teu Rei Mag">
+            <!-- Rei Melcior -->
+            <button
+              type="button"
+              data-rei="Melcior"
+              class="rei-card option-card selected flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/20 text-amber-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Melcior</span>
+              <span class="mt-0.5 text-[11px] font-medium text-amber-200/80">Rei de l'Or</span>
+            </button>
+
+            <!-- Rei Gaspar -->
+            <button
+              type="button"
+              data-rei="Gaspar"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/20 text-emerald-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Gaspar</span>
+              <span class="mt-0.5 text-[11px] font-medium text-emerald-200/80">Rei de l'Encens</span>
+            </button>
+
+            <!-- Rei Baltasar -->
+            <button
+              type="button"
+              data-rei="Baltasar"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-rose-400/60 bg-rose-500/20 text-rose-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Baltasar</span>
+              <span class="mt-0.5 text-[11px] font-medium text-rose-200/80">Rei de la Mirra</span>
+            </button>
+
+            <!-- Tots tres Reis -->
+            <button
+              type="button"
+              data-rei="Tots tres Reis"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/20 text-sky-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 1.5l2.75 6.35L21.5 9l-5 4.55L17.85 20.5 12 16.95 6.15 20.5 7.5 13.55 2.5 9l6.75-1.15L12 1.5z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Tots tres</span>
+              <span class="mt-0.5 text-[11px] font-medium text-sky-200/80">Reis d'Orient</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. DADES DE L'INFANT I UBICACIÓ FIXA BLOQUEJADA -->
+        <div class="space-y-4">
+          <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+            2. Les teves dades *
+          </span>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <!-- Nom -->
+            <div class="sm:col-span-2">
+              <label for="nom" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                El teu nom
+              </label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                maxlength="55"
+                placeholder="Escriu el teu nom..."
+                class="w-full rounded-2xl border-2 border-slate-500 bg-royalNight px-4 py-4 text-lg font-semibold text-white placeholder-slate-400 transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/25"
+              />
+            </div>
+
+            <!-- Edat -->
+            <div>
+              <label for="edat" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Edat (anys)
+              </label>
+              <input
+                type="number"
+                id="edat"
+                name="edat"
+                min="0"
+                max="99"
+                inputmode="numeric"
+                placeholder="Ex. 7"
+                class="w-full rounded-2xl border-2 border-slate-500 bg-royalNight px-4 py-4 text-lg font-semibold text-white placeholder-slate-400 transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/25"
+              />
+            </div>
+          </div>
+
+          <!-- Ubicació fixa pre-omplerta i bloquejada -->
+          <div>
+            <label for="ubicacio-fixa" class="mb-1.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300">
+              <span>Lloc des d'on s'envia la carta</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-goldLight">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                Ubicació oficial fixa
+              </span>
+            </label>
+            <input
+              type="text"
+              id="ubicacio-fixa"
+              value="Estació de França de Mollet"
+              readonly
+              disabled
+              class="w-full cursor-not-allowed rounded-2xl border-2 border-gold/40 bg-royalNight/60 px-4 py-3.5 text-base font-bold text-goldLight opacity-95"
+            />
+          </div>
+        </div>
+
+        <!-- 3. FOTOGRAFIA AMB SILUETA DE CORONA ÀMPLIA I CONTROLS DE ZOOM I ENQUADRAMENT (SENSE SELECTOR DE MARC) -->
+        <div class="rounded-3xl border-2 border-gold/30 bg-royalNight/85 p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+              3. La teva foto dins la Corona Reial
+            </span>
+            <button
+              type="button"
+              id="btn-quitar-foto"
+              class="hidden rounded-xl bg-rose-900/80 px-3 py-1.5 text-xs font-bold text-rose-100 hover:bg-rose-800"
+            >
+              Treure foto
+            </button>
+          </div>
+
+          <div class="mt-3 flex flex-col items-center gap-4 sm:flex-row">
+            <!-- Miniatura amb perfil de corona àmplia -->
+            <div class="crown-photo-wrap flex h-28 w-32 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 260 215" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
+                <defs>
+                  <clipPath id="mini-crown-clip">
+                    <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" />
+                  </clipPath>
+                </defs>
+                <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" fill="#132046" />
+                <g clip-path="url(#mini-crown-clip)">
+                  <image
+                    id="mini-foto-img"
+                    href=""
+                    x="0"
+                    y="15"
+                    width="260"
+                    height="195"
+                    preserveAspectRatio="xMidYMid slice"
+                    class="hidden"
+                  />
+                </g>
+                <g id="mini-foto-placeholder">
+                  <text x="130" y="132" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18" font-weight="600">
+                    Sense foto
+                  </text>
+                </g>
+                <path
+                  d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="6.5"
+                  stroke-linejoin="round"
+                />
+                <circle cx="10" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                <circle cx="130" cy="15" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                <circle cx="250" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+              </svg>
+            </div>
+
+            <!-- Botó tàctil gran de càmera o galeria -->
+            <div class="w-full flex-1">
+              <label
+                for="foto-input"
+                class="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-gold to-amber-400 px-5 py-4 text-center text-base font-extrabold text-royalNight shadow-lg transition hover:brightness-105 active:scale-[0.99]"
+              >
+                <svg class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Fer foto o triar de la galeria</span>
+              </label>
+              <input
+                type="file"
+                id="foto-input"
+                accept="image/*"
+                class="sr-only"
+              />
+              <p class="mt-2 text-center text-xs text-slate-400 sm:text-left">
+                Puja una foto i ajusta la mida i posició perquè la cara es vegi perfecta dins la corona.
+              </p>
+            </div>
+          </div>
+
+          <!-- Controls lliscants (sliders) de Zoom i Enquadrament Horitzontal (X) i Vertical (Y) -->
+          <div class="mt-4 space-y-3.5 border-t border-slate-700/80 pt-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">
+                Ajusta la foto dins la corona
+              </span>
+              <button
+                type="button"
+                id="btn-centrar-foto"
+                class="rounded-lg border border-slate-600 bg-royalDeep px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-gold hover:text-goldLight"
+              >
+                Centrar foto
+              </button>
+            </div>
+
+            <!-- Zoom -->
+            <div>
+              <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                <label for="foto-zoom">Zoom (ampliar o reduir)</label>
+                <span id="foto-zoom-val" class="font-bold text-goldLight">100%</span>
+              </div>
+              <input
+                type="range"
+                id="foto-zoom"
+                min="80"
+                max="200"
+                value="100"
+                class="w-full"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <!-- Enquadrament Horitzontal (X) -->
+              <div>
+                <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                  <label for="foto-pos-x">Moure esquerra / dreta (X)</label>
+                  <span id="foto-x-val" class="font-bold text-goldLight">Centre</span>
+                </div>
+                <input
+                  type="range"
+                  id="foto-pos-x"
+                  min="-80"
+                  max="80"
+                  value="0"
+                  class="w-full"
+                />
+              </div>
+
+              <!-- Enquadrament Vertical (Y) -->
+              <div>
+                <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                  <label for="foto-pos-y">Moure amunt / avall (Y)</label>
+                  <span id="foto-y-val" class="font-bold text-goldLight">Centre</span>
+                </div>
+                <input
+                  type="range"
+                  id="foto-pos-y"
+                  min="-80"
+                  max="80"
+                  value="0"
+                  class="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. COMPORTAMENT D'AQUEST ANY -->
+        <div>
+          <label class="mb-2.5 block text-sm font-bold uppercase tracking-wider text-goldLight">
+            4. Com t'has portat aquest any?
+          </label>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Comportament aquest any">
+            <button
+              type="button"
+              data-comportament="Molt bé"
+              class="comp-card option-card selected rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              ⭐ Molt bé
+            </button>
+            <button
+              type="button"
+              data-comportament="Bé"
+              class="comp-card option-card rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              😊 Bé
+            </button>
+            <button
+              type="button"
+              data-comportament="M'he esforçat molt"
+              class="comp-card option-card rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              💪 M'he esforçat molt
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. ELS 3 REQUADRES GRANS PER ALS REGALS (1, 2, 3) -->
+        <div class="space-y-4">
+          <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+            5. Els teus 3 desitjos o regals *
+          </span>
+
+          <!-- Regal 1 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-1" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">1</span>
+              <span>Primer desig o regal</span>
+            </label>
+            <textarea
+              id="regal-1"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 1..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+
+          <!-- Regal 2 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-2" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">2</span>
+              <span>Segon desig o regal</span>
+            </label>
+            <textarea
+              id="regal-2"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 2..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+
+          <!-- Regal 3 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-3" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">3</span>
+              <span>Tercer desig o regal</span>
+            </label>
+            <textarea
+              id="regal-3"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 3..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- BOTÓ GRAN D'IMPRESSIÓ / DESAR EN PDF -->
+        <div class="pt-2">
+          <button
+            type="button"
+            id="btn-imprimir"
+            class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/60 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-5 text-lg font-extrabold text-white shadow-xl shadow-rose-950/50 transition hover:brightness-110 active:scale-[0.99]"
+          >
+            <svg class="h-7 w-7 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>Imprimir o Desar en PDF</span>
+          </button>
+          <p class="mt-2.5 text-center text-xs text-slate-300">
+            Al prémer, selecciona <strong>“Desar com a PDF”</strong> o la impressora de l'esdeveniment.
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA -->
+    <section
+      id="print-wrapper"
+      aria-label="Vista prèvia de la carta"
+      class="lg:col-span-6"
+    >
+      <div class="no-print mb-3 flex items-center justify-between px-1">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goldLight">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          Vista prèvia en temps real
+        </span>
+        <span class="text-xs text-slate-300">Format A4 preparat per imprimir</span>
+      </div>
+
+      <!-- FULL DE LA CARTA -->
+      <article
+        id="carta-documento"
+        class="letter-paper relative overflow-hidden rounded-3xl p-6 text-slate-900 sm:p-8"
+      >
+        <!-- Marcs ornamentals interiors -->
+        <div class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-600/35"></div>
+        <div class="pointer-events-none absolute inset-4 rounded-xl border border-amber-500/20"></div>
+
+        <!-- Capçalera Reial de la Carta -->
+        <header class="relative z-10 border-b-2 border-amber-700/25 pb-4 text-center">
+          <div class="mx-auto mb-1.5 flex items-center justify-center gap-3 text-amber-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+            </svg>
+            <svg class="h-7 w-7 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5l2.75 6.35L21.5 9l-5 4.55L17.85 20.5 12 16.95 6.15 20.5 7.5 13.55 2.5 9l6.75-1.15L12 1.5z"/>
+            </svg>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+            </svg>
+          </div>
+
+          <p class="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-burgundy sm:text-xs">
+            Estació de França de Mollet · Nit Màgica de Reis
+          </p>
+
+          <h2 id="prev-titol-rei" class="mt-1 font-display text-2xl font-extrabold text-royalNight sm:text-[26px]">
+            Estimat Rei Melcior,
+          </h2>
+        </header>
+
+        <!-- Cos de la Carta -->
+        <div class="relative z-10 mt-5 space-y-4 font-letter text-lg leading-relaxed text-slate-800 sm:text-xl">
+
+          <!-- Salutació + Fotografia dins de Corona Reial àmplia -->
+          <div class="flex flex-col-reverse items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="w-full flex-1 space-y-2.5">
+              <p class="font-bold text-royalNight">
+                Estimats Reis d'Orient,
+              </p>
+              <p>
+                Em dic <strong id="prev-nom" class="border-b-2 border-dotted border-amber-700/60 px-1 font-bold text-burgundy">el teu nom</strong><span id="prev-edat-text"></span> i us escric aquesta carta amb molta il·lusió des de l'<strong>Estació de França de Mollet</strong>.
+              </p>
+              <p>
+                Aquest any m'he portat <strong id="prev-comportament" class="font-bold text-burgundy">molt bé</strong> i espero amb alegria la vostra arribada.
+              </p>
+            </div>
+
+            <!-- Contenidor amb forma de Corona Reial àmplia i generosa perquè la cara i la foto es vegin perfectament -->
+            <div class="crown-photo-wrap shrink-0">
+              <div class="relative h-48 w-56 sm:h-52 sm:w-60">
+                <svg viewBox="0 0 260 215" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
+                  <defs>
+                    <!-- Perfil de corona ample perquè no retalli la cara -->
+                    <clipPath id="carta-crown-clip">
+                      <path d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z" />
+                    </clipPath>
+                    <linearGradient id="crown-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f5d773" />
+                      <stop offset="50%" stop-color="#c99b26" />
+                      <stop offset="100%" stop-color="#8c6411" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Fons càlid interior de la corona -->
+                  <path
+                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    fill="#f8edd1"
+                  />
+
+                  <!-- Imatge pujada amb transformació controlada pels sliders de Zoom, X i Y -->
+                  <g clip-path="url(#carta-crown-clip)">
+                    <image
+                      id="prev-foto-img"
+                      href=""
+                      x="0"
+                      y="15"
+                      width="260"
+                      height="195"
+                      preserveAspectRatio="xMidYMid slice"
+                      class="hidden"
+                    />
+                  </g>
+
+                  <!-- Contingut quan encara no s'ha pujat foto -->
+                  <g id="prev-foto-vacio">
+                    <circle cx="130" cy="122" r="24" fill="#e9d5a1" opacity="0.75" />
+                    <path
+                      d="M121 117h3l2-3h8l2 3h3a2 2 0 012 2v9a2 2 0 01-2 2h-18a2 2 0 01-2-2v-9a2 2 0 012-2zm9 9a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
+                      fill="#8c5a18"
+                    />
+                    <text x="130" y="162" text-anchor="middle" fill="#6e1625" font-family="Inter, sans-serif" font-size="13" font-weight="700">
+                      La teva foto aquí
+                    </text>
+                  </g>
+
+                  <!-- Marc exterior daurat i granat en perfil de corona -->
+                  <path
+                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    fill="none"
+                    stroke="url(#crown-gold-grad)"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 24,188 L 10,58 L 72,96 L 130,20 L 188,96 L 250,58 L 236,188 Q 130,208 24,188 Z"
+                    fill="none"
+                    stroke="#6e1625"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Base ornamental de la corona -->
+                  <path
+                    d="M 26,176 Q 130,194 234,176"
+                    fill="none"
+                    stroke="#6e1625"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Perles / Joies a les puntes de la corona -->
+                  <circle cx="10" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                  <circle cx="130" cy="15" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                  <circle cx="250" cy="53" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- ELS 3 REQUADRES DE REGALS A LA CARTA -->
+          <div class="space-y-2.5 pt-1">
+            <h3 class="text-center font-display text-xs font-extrabold uppercase tracking-widest text-burgundy sm:text-sm">
+              Els meus 3 desitjos per a aquesta Nit de Reis
+            </h3>
+
+            <!-- Requadre Regal 1 -->
+            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+                1
+              </span>
+              <p id="prev-regal-1" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+                El meu primer desig...
+              </p>
+            </div>
+
+            <!-- Requadre Regal 2 -->
+            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+                2
+              </span>
+              <p id="prev-regal-2" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+                El meu segon desig...
+              </p>
+            </div>
+
+            <!-- Requadre Regal 3 -->
+            <div class="flex items-start gap-3.5 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-3 shadow-sm">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-sm font-bold text-goldLight">
+                3
+              </span>
+              <p id="prev-regal-3" class="min-h-[1.75rem] flex-1 font-letter text-lg font-semibold text-slate-900 sm:text-xl">
+                El meu tercer desig...
+              </p>
+            </div>
+          </div>
+
+          <!-- PEU DE CARTA, SEGELL DE L'ASSOCIACIÓ I SIGNATURA FIXA -->
+          <footer class="mt-4 border-t-2 border-amber-700/25 pt-3.5">
+            <p class="italic text-slate-800">
+              Us deixarem aigua, torrons i menjar per als camells. Moltes gràcies per portar la màgia d'Orient!
+            </p>
+
+            <div class="mt-3.5 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
+              <!-- Segell oficial transparent de l'Associació de Veïns Estació de França - Can Mulà -->
+              <div class="flex items-center gap-3">
+                <div class="h-24 w-24 shrink-0 text-burgundy">
+                  <svg viewBox="0 0 300 295" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França Can Mulà">
+                    <defs>
+                      <path id="carta-seal-arc" d="M 38,162 A 112,112 0 1,1 262,162" />
+                    </defs>
+                    <!-- Arc exterior superior -->
+                    <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Text curvat superior -->
+                    <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
+                      <textPath href="#carta-seal-arc" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
+                    </text>
+                    <!-- Locomotora de vapor -->
+                    <g transform="translate(86, 86) scale(0.85)">
+                      <circle cx="52" cy="14" r="11" />
+                      <circle cx="67" cy="11" r="14" />
+                      <circle cx="83" cy="13" r="9" />
+                      <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
+                      <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
+                      <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
+                      <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
+                      <rect x="94" y="34" width="34" height="42" />
+                      <rect x="90" y="30" width="42" height="5" rx="2" />
+                      <rect x="102" y="42" width="18" height="16" fill="#fcf7e8" />
+                      <rect x="28" y="76" width="106" height="6" />
+                      <polygon points="32,82 14,104 32,104" />
+                      <line x1="25" y1="88" x2="25" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                      <line x1="20" y1="94" x2="20" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                      <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                      <circle cx="52" cy="94" r="4.5" />
+                      <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                      <circle cx="96" cy="94" r="4.5" />
+                      <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
+                      <rect x="128" y="88" width="10" height="4" />
+                      <rect x="136" y="84" width="4" height="12" />
+                    </g>
+                    <!-- Textos inferiors -->
+                    <text x="150" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+                    <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">CAN MULÀ</text>
+                    <!-- Línies laterals i arc inferior amb fulles -->
+                    <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
+                    <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
+                    <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
+                    <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
+                  </svg>
+                </div>
+
+                <div class="font-sans text-[11px] leading-snug text-royalNight">
+                  <p class="font-extrabold uppercase tracking-wider text-burgundy">Segell Oficial Reis d'Orient</p>
+                  <p class="font-bold">Associació de Veïns</p>
+                  <p class="font-semibold text-amber-950">Estació de França · Can Mulà</p>
+                </div>
+              </div>
+
+              <!-- Signatura fixa -->
+              <div class="text-center sm:text-right">
+                <p class="font-display text-[11px] font-bold uppercase tracking-wider text-amber-900/90">
+                  Amb molta il·lusió, des de l'Estació de França de Mollet
+                </p>
+                <p id="prev-firma" class="mt-0.5 font-letter text-2xl font-bold text-burgundy sm:text-3xl">
+                  El teu nom
+                </p>
+              </div>
+            </div>
+          </footer>
+
+        </div>
+      </article>
+
+      <!-- Segon botó d'impressió sota la vista prèvia per comoditat al mòbil -->
+      <div class="no-print mt-5">
+        <button
+          type="button"
+          id="btn-imprimir-bottom"
+          class="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-gold to-amber-500 px-6 py-4 text-base font-extrabold text-royalNight shadow-lg transition hover:brightness-105 active:scale-[0.99]"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span>Imprimir o Desar en PDF</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="no-print mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-xs text-slate-400">
+    Esdeveniment Reis d'Orient · Estació de França de Mollet · Aplicació gratuïta
+  </footer>
+
+  <!-- Lògica de l'aplicació en català -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Estat inicial
+      let reiSeleccionat = 'Melcior';
+      let comportamentSeleccionat = 'Molt bé';
+
+      // Referències del DOM
+      const reiButtons = document.querySelectorAll('.rei-card');
+      const compButtons = document.querySelectorAll('.comp-card');
+
+      const nomInput = document.getElementById('nom');
+      const edatInput = document.getElementById('edat');
+      const regal1Input = document.getElementById('regal-1');
+      const regal2Input = document.getElementById('regal-2');
+      const regal3Input = document.getElementById('regal-3');
+
+      const fotoInput = document.getElementById('foto-input');
+      const btnQuitarFoto = document.getElementById('btn-quitar-foto');
+      const btnCentrarFoto = document.getElementById('btn-centrar-foto');
+
+      const fotoZoomInput = document.getElementById('foto-zoom');
+      const fotoPosXInput = document.getElementById('foto-pos-x');
+      const fotoPosYInput = document.getElementById('foto-pos-y');
+
+      const fotoZoomVal = document.getElementById('foto-zoom-val');
+      const fotoXVal = document.getElementById('foto-x-val');
+      const fotoYVal = document.getElementById('foto-y-val');
+
+      const miniFotoImg = document.getElementById('mini-foto-img');
+      const miniFotoPlaceholder = document.getElementById('mini-foto-placeholder');
+
+      const prevTitolRei = document.getElementById('prev-titol-rei');
+      const prevNom = document.getElementById('prev-nom');
+      const prevEdatText = document.getElementById('prev-edat-text');
+      const prevComportament = document.getElementById('prev-comportament');
+      const prevRegal1 = document.getElementById('prev-regal-1');
+      const prevRegal2 = document.getElementById('prev-regal-2');
+      const prevRegal3 = document.getElementById('prev-regal-3');
+      const prevFirma = document.getElementById('prev-firma');
+
+      const prevFotoImg = document.getElementById('prev-foto-img');
+      const prevFotoVacio = document.getElementById('prev-foto-vacio');
+
+      const btnReiniciar = document.getElementById('btn-reiniciar');
+      const btnImprimir = document.getElementById('btn-imprimir');
+      const btnImprimirBottom = document.getElementById('btn-imprimir-bottom');
+
+      const banner = document.getElementById('status-banner');
+      const bannerBox = document.getElementById('status-banner-box');
+      const bannerText = document.getElementById('status-banner-text');
+      const closeBanner = document.getElementById('close-banner');
+
+      function mostrarAvis(missatge, tipus = 'info') {
+        banner.classList.remove('hidden');
+        bannerText.textContent = missatge;
+
+        bannerBox.className = 'flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg';
+        if (tipus === 'error') {
+          bannerBox.classList.add('border-rose-400/60', 'bg-rose-950/95', 'text-rose-100');
+        } else if (tipus === 'success') {
+          bannerBox.classList.add('border-emerald-400/60', 'bg-emerald-950/95', 'text-emerald-100');
+        } else {
+          bannerBox.classList.add('border-gold/60', 'bg-royalDeep/95', 'text-goldLight');
+        }
+      }
+
+      closeBanner.addEventListener('click', () => {
+        banner.classList.add('hidden');
+      });
+
+      // Selecció dels Reis d'Orient
+      reiButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          reiButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          reiSeleccionat = btn.getAttribute('data-rei') || 'Melcior';
+          actualizarVistaPrevia();
+        });
+      });
+
+      // Selecció de comportament
+      compButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          compButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          comportamentSeleccionat = btn.getAttribute('data-comportament') || 'Molt bé';
+          actualizarVistaPrevia();
+        });
+      });
+
+      /**
+       * Aplica el zoom i desplaçament X/Y a la imatge SVG dins la corona
+       */
+      function aplicarAjustFoto() {
+        const zoom = Number(fotoZoomInput.value) || 100;
+        const posX = Number(fotoPosXInput.value) || 0;
+        const posY = Number(fotoPosYInput.value) || 0;
+
+        fotoZoomVal.textContent = `${zoom}%`;
+
+        if (posX < -15) {
+          fotoXVal.textContent = 'Esquerra';
+        } else if (posX > 15) {
+          fotoXVal.textContent = 'Dreta';
+        } else {
+          fotoXVal.textContent = 'Centre';
+        }
+
+        if (posY < -15) {
+          fotoYVal.textContent = 'Amunt';
+        } else if (posY > 15) {
+          fotoYVal.textContent = 'Avall';
+        } else {
+          fotoYVal.textContent = 'Centre';
+        }
+
+        // Centre geomètric del viewBox 260x215 (centre útil ~ 130, 112)
+        const scale = zoom / 100;
+        const cx = 130;
+        const cy = 112;
+        const transformStr = `translate(${posX}, ${posY}) translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})`;
+
+        prevFotoImg.setAttribute('transform', transformStr);
+        miniFotoImg.setAttribute('transform', transformStr);
+      }
+
+      /**
+       * Actualitza tots els textos de la carta en temps real
+       */
+      function actualizarVistaPrevia() {
+        const nom = nomInput.value.trim();
+        const edat = edatInput.value.trim();
+        const r1 = regal1Input.value.trim();
+        const r2 = regal2Input.value.trim();
+        const r3 = regal3Input.value.trim();
+
+        if (reiSeleccionat === 'Tots tres Reis') {
+          prevTitolRei.textContent = "Estimats Reis d'Orient,";
+        } else {
+          prevTitolRei.textContent = `Estimat Rei ${reiSeleccionat},`;
+        }
+
+        prevNom.textContent = nom || 'el teu nom';
+        prevFirma.textContent = nom || 'El teu nom';
+
+        if (edat !== '') {
+          const unitat = Number(edat) === 1 ? 'any' : 'anys';
+          prevEdatText.innerHTML = `, tinc <strong class="font-bold text-royalNight">${edat} ${unitat}</strong>`;
+        } else {
+          prevEdatText.textContent = '';
+        }
+
+        if (comportamentSeleccionat === "M'he esforçat molt") {
+          prevComportament.textContent = 'molt bé i m’he esforçat molt';
+        } else {
+          prevComportament.textContent = comportamentSeleccionat.toLowerCase();
+        }
+
+        prevRegal1.textContent = r1 || 'El meu primer desig...';
+        prevRegal2.textContent = r2 || 'El meu segon desig...';
+        prevRegal3.textContent = r3 || 'El meu tercer desig...';
+
+        aplicarAjustFoto();
+      }
+
+      /**
+       * Estableix o neteja la imatge dins les corones
+       */
+      function establirFoto(dataUrl) {
+        if (dataUrl) {
+          prevFotoImg.setAttribute('href', dataUrl);
+          prevFotoImg.classList.remove('hidden');
+          prevFotoVacio.classList.add('hidden');
+
+          miniFotoImg.setAttribute('href', dataUrl);
+          miniFotoImg.classList.remove('hidden');
+          miniFotoPlaceholder.classList.add('hidden');
+
+          btnQuitarFoto.classList.remove('hidden');
+        } else {
+          prevFotoImg.setAttribute('href', '');
+          prevFotoImg.classList.add('hidden');
+          prevFotoVacio.classList.remove('hidden');
+
+          miniFotoImg.setAttribute('href', '');
+          miniFotoImg.classList.add('hidden');
+          miniFotoPlaceholder.classList.remove('hidden');
+
+          fotoInput.value = '';
+          fotoZoomInput.value = '100';
+          fotoPosXInput.value = '0';
+          fotoPosYInput.value = '0';
+          btnQuitarFoto.classList.add('hidden');
+        }
+        aplicarAjustFoto();
+      }
+
+      fotoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          mostrarAvis('Si us plau, selecciona un fitxer d’imatge vàlid.', 'error');
+          fotoInput.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const result = e.target && e.target.result;
+          if (typeof result === 'string') {
+            fotoZoomInput.value = '100';
+            fotoPosXInput.value = '0';
+            fotoPosYInput.value = '0';
+            establirFoto(result);
+            mostrarAvis('Fotografia afegida dins la corona reial! Pots ajustar el zoom i la posició si vols.', 'success');
+          }
+        };
+        reader.onerror = () => {
+          mostrarAvis('No s’ha pogut llegir la fotografia seleccionada.', 'error');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnQuitarFoto.addEventListener('click', () => {
+        establirFoto('');
+        mostrarAvis('Fotografia eliminada de la carta.', 'info');
+      });
+
+      btnCentrarFoto.addEventListener('click', () => {
+        fotoZoomInput.value = '100';
+        fotoPosXInput.value = '0';
+        fotoPosYInput.value = '0';
+        aplicarAjustFoto();
+      });
+
+      [
+        nomInput,
+        edatInput,
+        regal1Input,
+        regal2Input,
+        regal3Input,
+        fotoZoomInput,
+        fotoPosXInput,
+        fotoPosYInput,
+      ].forEach((el) => {
+        el.addEventListener('input', actualizarVistaPrevia);
+        el.addEventListener('change', actualizarVistaPrevia);
+      });
+
+      btnReiniciar.addEventListener('click', () => {
+        document.getElementById('carta-form').reset();
+
+        reiButtons.forEach((b) => b.classList.remove('selected'));
+        reiButtons[0].classList.add('selected');
+        reiSeleccionat = 'Melcior';
+
+        compButtons.forEach((b) => b.classList.remove('selected'));
+        compButtons[0].classList.add('selected');
+        comportamentSeleccionat = 'Molt bé';
+
+        establirFoto('');
+        actualizarVistaPrevia();
+        mostrarAvis('Formulari reiniciat. Ja pots preparar una nova carta!', 'info');
+      });
+
+      function llancarImpressio() {
+        actualizarVistaPrevia();
+        mostrarAvis('Preparant la carta en format A4 per imprimir o desar en PDF...', 'info');
+        window.setTimeout(() => {
+          try {
+            window.print();
+          } catch (err) {
+            mostrarAvis('No s’ha pogut obrir la finestra d’impressió.', 'error');
+          }
+        }, 120);
+      }
+
+      btnImprimir.addEventListener('click', llancarImpressio);
+      btnImprimirBottom.addEventListener('click', llancarImpressio);
+
+      // Inicialització
+      actualizarVistaPrevia();
+    })();
+  </script>
+</body>
+</html>
