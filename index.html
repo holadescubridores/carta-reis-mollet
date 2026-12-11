@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="UTF-8" />
@@ -49,11 +49,11 @@ html_content = """<!DOCTYPE html>
       min-height: 100vh;
     }
 
-    /* Paper de la carta amb proporció A4 real (210 / 297) en vista prèvia */
+    /* Vista prèvia en pantalla: min-height evita retallades quan creix el contingut */
     .letter-paper {
-      aspect-ratio: 210 / 297;
       width: 100%;
       max-width: 560px;
+      min-height: 740px;
       margin-left: auto;
       margin-right: auto;
       display: flex;
@@ -91,13 +91,11 @@ html_content = """<!DOCTYPE html>
       cursor: pointer;
     }
 
-    /* Configuració d'impressió estricta en 1 sol full A4:
-       Usant position: fixed per a #carta-documento evitem que el contingut de la columna 1
-       o els marcadors de pàgina empentin el document cap a una segona fulla A4. */
+    /* Configuració d'impressió neta en 1 sol full A4 */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 0;
+        margin: 8mm;
       }
 
       html, body {
@@ -105,143 +103,75 @@ html_content = """<!DOCTYPE html>
         background-image: none !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
-        overflow: hidden !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
-      .no-print,
-      body > header,
-      body > footer,
-      #status-banner,
-      section[aria-label="Formulari de la carta"] {
+      .no-print {
         display: none !important;
-        visibility: hidden !important;
       }
 
-      main,
-      #print-wrapper {
-        position: static !important;
+      main, #print-wrapper {
         display: block !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-        overflow: hidden !important;
       }
 
-      #carta-documento.letter-paper {
-        position: fixed !important;
-        top: 6mm !important;
-        left: 6mm !important;
-        right: 6mm !important;
-        bottom: 6mm !important;
-        width: 198mm !important;
-        max-width: 198mm !important;
-        height: 285mm !important;
-        max-height: 285mm !important;
-        margin: 0 !important;
-        padding: 9mm 12mm !important;
-        box-sizing: border-box !important;
+      .letter-paper {
+        min-height: 0 !important;
+        width: 100% !important;
+        max-width: 194mm !important;
+        max-height: 279mm !important;
         box-shadow: none !important;
         border: 2px solid #c9a236 !important;
         border-radius: 12px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        overflow: hidden !important;
-        page-break-before: avoid !important;
+        padding: 8mm 10mm !important;
+        box-sizing: border-box !important;
+        gap: 6px !important;
         page-break-inside: avoid !important;
-        page-break-after: avoid !important;
-        break-before: avoid !important;
         break-inside: avoid !important;
-        break-after: avoid !important;
       }
 
-      #carta-documento .print-inner-frame-1 {
-        top: 2.5mm !important;
-        left: 2.5mm !important;
-        right: 2.5mm !important;
-        bottom: 2.5mm !important;
+      .letter-paper header {
+        padding-bottom: 4px !important;
       }
 
-      #carta-documento .print-inner-frame-2 {
-        top: 4mm !important;
-        left: 4mm !important;
-        right: 4mm !important;
-        bottom: 4mm !important;
-      }
-
-      #carta-documento header {
-        padding-bottom: 2mm !important;
-      }
-
-      #carta-documento header h2 {
-        font-size: 21pt !important;
-        line-height: 1.1 !important;
-      }
-
-      #carta-documento .letter-body-text {
-        font-size: 13pt !important;
-        line-height: 1.32 !important;
-        padding-top: 2mm !important;
-        padding-bottom: 2mm !important;
-      }
-
-      #carta-documento .greeting-photo-row {
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 5mm !important;
-      }
-
-      #carta-documento .crown-print-box {
-        width: 52mm !important;
-        height: 60mm !important;
-      }
-
-      #carta-documento .wishes-section {
-        padding-top: 1.5mm !important;
-      }
-
-      #carta-documento .wish-card {
-        padding: 2.2mm 3.5mm !important;
-        border-radius: 10px !important;
-      }
-
-      #carta-documento .wish-text {
-        font-size: 12.5pt !important;
-        line-height: 1.25 !important;
-        min-height: auto !important;
-      }
-
-      #carta-documento footer {
-        font-size: 10.8pt !important;
-        line-height: 1.28 !important;
-        padding-top: 2mm !important;
-      }
-
-      #carta-documento .footer-sign-row {
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        margin-top: 2.5mm !important;
-        padding: 2mm 3mm !important;
-        gap: 4mm !important;
-      }
-
-      #carta-documento .footer-logo-box {
-        width: 14mm !important;
-        height: 14mm !important;
-      }
-
-      #carta-documento #prev-firma {
-        font-size: 16pt !important;
+      .letter-paper header h2 {
+        font-size: 20pt !important;
         line-height: 1.15 !important;
+      }
+
+      .letter-paper .letter-body-text {
+        font-size: 12.5pt !important;
+        line-height: 1.3 !important;
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+      }
+
+      .letter-paper .crown-print-box {
+        width: 48mm !important;
+        height: 54mm !important;
+      }
+
+      .letter-paper .wish-card {
+        padding: 2.5mm 3.5mm !important;
+      }
+
+      .letter-paper .wish-text {
+        font-size: 12pt !important;
+        line-height: 1.25 !important;
+        min-height: 0 !important;
+      }
+
+      .letter-paper footer {
+        padding-top: 4px !important;
+        font-size: 11pt !important;
+        line-height: 1.28 !important;
       }
     }
   </style>
@@ -253,7 +183,7 @@ html_content = """<!DOCTYPE html>
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
       <div class="flex items-center gap-3.5">
         <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/45 bg-royalDeep/90 p-1 shadow-md">
-          <svg viewBox="0 0 300 295" class="h-full w-full text-white" fill="currentColor" aria-label="Associació de Veïns Estació de França">
+          <svg viewBox="0 0 300 295" class="h-full w-full text-white" fill="currentColor" aria-label="Associació de Veïns Estació de França Can Mulà">
             <defs>
               <path id="header-arc-top" d="M 38,162 A 112,112 0 1,1 262,162" />
             </defs>
@@ -284,18 +214,21 @@ html_content = """<!DOCTYPE html>
               <rect x="128" y="88" width="10" height="4" />
               <rect x="136" y="84" width="4" height="12" />
             </g>
-            <text x="150" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
-            <line x1="46" y1="242" x2="254" y2="242" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-            <path d="M 150,266 C 142,262 135,264 132,268 C 138,270 145,269 150,266 Z" />
-            <path d="M 150,266 C 158,262 165,264 168,268 C 162,270 155,269 150,266 Z" />
-            <path d="M 150,265 C 146,257 141,254 137,254 C 139,259 144,263 150,265 Z" />
-            <path d="M 150,265 C 154,257 159,254 163,254 C 161,259 156,263 150,265 Z" />
+            <text x="150" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+            <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">CAN MULÀ</text>
+            <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
+            <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
+            <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
+            <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
           </svg>
         </div>
 
         <div>
           <h1 class="font-display text-base font-bold tracking-wide text-goldLight sm:text-xl">
-            Carta als Reis d'Orient
+            Carta dels Reis d'Orient · AVV Estació de França
           </h1>
           <p class="text-xs font-medium text-amber-200/90 sm:text-sm">
             Estació de França de Mollet · Associació de Veïns
@@ -333,7 +266,7 @@ html_content = """<!DOCTYPE html>
     >
       <div class="border-b border-gold/20 pb-4">
         <span class="inline-block rounded-full border border-gold/40 bg-burgundy/70 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-goldLight">
-          Esdeveniment Reis d'Orient
+          Carta dels Reis d'Orient · AVV Estació de França
         </span>
         <h2 class="mt-2.5 font-display text-xl font-bold text-white sm:text-2xl">
           Omple la teva Carta Màgica
@@ -482,7 +415,7 @@ html_content = """<!DOCTYPE html>
 
           <div class="mt-3 flex flex-col items-center gap-4 sm:flex-row">
             <div class="crown-photo-wrap flex h-36 w-32 shrink-0 items-center justify-center">
-              <svg viewBox="0 0 260 295" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
+              <svg viewBox="0 0 260 295" preserveAspectRatio="xMidYMid meet" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
                 <defs>
                   <clipPath id="mini-crown-clip">
                     <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
@@ -494,9 +427,9 @@ html_content = """<!DOCTYPE html>
                     id="mini-foto-img"
                     href=""
                     x="0"
-                    y="20"
+                    y="0"
                     width="260"
-                    height="268"
+                    height="295"
                     preserveAspectRatio="xMidYMid slice"
                     class="hidden"
                   />
@@ -703,7 +636,7 @@ html_content = """<!DOCTYPE html>
       </form>
     </section>
 
-    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA EN PROPORCIÓ A4 -->
+    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA -->
     <section
       id="print-wrapper"
       aria-label="Vista prèvia de la carta"
@@ -712,19 +645,18 @@ html_content = """<!DOCTYPE html>
       <div class="no-print mb-3 flex items-center justify-between px-1">
         <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goldLight">
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-          Vista prèvia en proporció A4
+          Vista prèvia completa de la carta
         </span>
-        <span class="text-xs text-slate-300">1 full A4 complet (210 × 297 mm)</span>
+        <span class="text-xs text-slate-300">1 full A4 (210 × 297 mm)</span>
       </div>
 
-      <!-- FULL DE LA CARTA EN PROPORCIÓ A4 -->
+      <!-- FULL DE LA CARTA -->
       <article
         id="carta-documento"
-        class="letter-paper relative overflow-hidden rounded-3xl p-5 text-slate-900 sm:p-7"
+        class="letter-paper relative rounded-3xl p-5 text-slate-900 sm:p-7"
       >
-        <!-- Marcs ornamentals interiors -->
-        <div class="print-inner-frame-1 pointer-events-none absolute inset-3 rounded-2xl border border-amber-600/35"></div>
-        <div class="print-inner-frame-2 pointer-events-none absolute inset-4 rounded-xl border border-amber-500/20"></div>
+        <div class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-600/35"></div>
+        <div class="pointer-events-none absolute inset-4 rounded-xl border border-amber-500/20"></div>
 
         <!-- Capçalera Reial de la Carta -->
         <header class="relative z-10 border-b-2 border-amber-700/25 pb-3 text-center">
@@ -753,7 +685,7 @@ html_content = """<!DOCTYPE html>
         <div class="letter-body-text relative z-10 my-auto space-y-3 py-2 font-letter text-base leading-snug text-slate-800 sm:text-lg">
 
           <!-- Salutació + Fotografia dins de Corona Reial ALLARGADA -->
-          <div class="greeting-photo-row flex flex-col-reverse items-center gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-col-reverse items-center gap-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div class="w-full flex-1 space-y-2">
               <p class="font-bold text-royalNight">
                 Estimats Reis d'Orient,
@@ -768,7 +700,7 @@ html_content = """<!DOCTYPE html>
 
             <div class="crown-photo-wrap shrink-0">
               <div class="crown-print-box relative h-60 w-52 sm:h-64 sm:w-56">
-                <svg viewBox="0 0 260 295" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
+                <svg viewBox="0 0 260 295" preserveAspectRatio="xMidYMid meet" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
                   <defs>
                     <clipPath id="carta-crown-clip">
                       <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
@@ -790,9 +722,9 @@ html_content = """<!DOCTYPE html>
                       id="prev-foto-img"
                       href=""
                       x="0"
-                      y="20"
+                      y="0"
                       width="260"
-                      height="268"
+                      height="295"
                       preserveAspectRatio="xMidYMid slice"
                       class="hidden"
                     />
@@ -823,6 +755,7 @@ html_content = """<!DOCTYPE html>
                     stroke-width="1.6"
                     stroke-linejoin="round"
                   />
+
                   <path
                     d="M 24,254 Q 130,272 236,254"
                     fill="none"
@@ -830,6 +763,7 @@ html_content = """<!DOCTYPE html>
                     stroke-width="2"
                     stroke-linecap="round"
                   />
+
                   <circle cx="10" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
                   <circle cx="130" cy="16" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
                   <circle cx="250" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
@@ -839,7 +773,7 @@ html_content = """<!DOCTYPE html>
           </div>
 
           <!-- ELS 3 REQUADRES DE REGALS A LA CARTA -->
-          <div class="wishes-section space-y-2 pt-1">
+          <div class="space-y-2 pt-1">
             <h3 class="text-center font-display text-[11px] font-extrabold uppercase tracking-widest text-burgundy sm:text-xs">
               Els meus 3 desitjos per a aquesta Nit de Reis
             </h3>
@@ -873,18 +807,16 @@ html_content = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- PEU DE CARTA REORGANITZAT: MISSATGE + LOGO/NOM ASSOCIACIÓ A L'ESQUERRA + SIGNATURA A LA DRETA -->
+        <!-- PEU DE CARTA, SEGELL DE L'ASSOCIACIÓ I SIGNATURA FIXA -->
         <footer class="relative z-10 border-t-2 border-amber-700/25 pt-2.5 font-letter text-sm leading-snug text-slate-800 sm:text-base">
           <p class="italic text-slate-800">
-            Us deixarem beguda i menjar per als camells. Moltes gràcies per portar la màgia d'Orient!<br>
-            La pots entregar directament al Patge Reial el divendres 18 de desembre a les 18.00 h a la plaça Francesc Macià, 70 de Mollet del Vallès.
+            Us deixarem aigua, torrons i menjar per als camells.<br>Moltes gràcies per portar la màgia d'Orient!<br>La pots portar el dia 18 a les 18.00 a la plaça Francesc Macià, 70 de Mollet del Vallès.
           </p>
 
-          <div class="footer-sign-row mt-3 flex flex-col items-center justify-between gap-3 rounded-2xl border border-amber-700/20 bg-white/55 px-3.5 py-2.5 sm:flex-row sm:items-center">
-            <!-- Bloc esquerre: Logotip + Nom de l'Associació (sense "Can Mulà") -->
+          <div class="mt-2.5 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-amber-700/30 bg-white/75 p-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-3">
-              <div class="footer-logo-box h-16 w-16 shrink-0 text-burgundy">
-                <svg viewBox="0 0 300 295" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França">
+              <div class="h-16 w-16 shrink-0 text-burgundy sm:h-[4.5rem] sm:w-[4.5rem]">
+                <svg viewBox="0 0 300 285" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França de Mollet">
                   <defs>
                     <path id="carta-seal-arc" d="M 38,162 A 112,112 0 1,1 262,162" />
                   </defs>
@@ -915,26 +847,28 @@ html_content = """<!DOCTYPE html>
                     <rect x="128" y="88" width="10" height="4" />
                     <rect x="136" y="84" width="4" height="12" />
                   </g>
-                  <text x="150" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
-                  <line x1="46" y1="242" x2="254" y2="242" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                  <path d="M 150,266 C 142,262 135,264 132,268 C 138,270 145,269 150,266 Z" />
-                  <path d="M 150,266 C 158,262 165,264 168,268 C 162,270 155,269 150,266 Z" />
-                  <path d="M 150,265 C 146,257 141,254 137,254 C 139,259 144,263 150,265 Z" />
-                  <path d="M 150,265 C 154,257 159,254 163,254 C 161,259 156,263 150,265 Z" />
+                  <text x="150" y="220" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+                  <text x="150" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold" fill="currentColor">MOLLET DEL VALLÈS</text>
+                  <line x1="42" y1="226" x2="72" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <line x1="258" y1="226" x2="228" y2="248" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 76,253 Q 150,278 224,253" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 150,276 C 142,272 135,274 132,278 C 138,280 145,279 150,276 Z" />
+                  <path d="M 150,276 C 158,272 165,274 168,278 C 162,280 155,279 150,276 Z" />
+                  <path d="M 150,275 C 146,267 141,264 137,264 C 139,269 144,273 150,275 Z" />
+                  <path d="M 150,275 C 154,267 159,264 163,264 C 161,269 156,273 150,275 Z" />
                 </svg>
               </div>
 
-              <div class="font-sans text-[10.5px] leading-tight text-royalNight">
-                <p class="font-extrabold uppercase tracking-wider text-burgundy">Associació de Veïns</p>
-                <p class="font-bold text-slate-900">Estació de França de Mollet</p>
-                <p class="text-[9.5px] font-medium text-amber-900/90">Segell Oficial Reis d'Orient</p>
+              <div class="font-sans text-[10px] leading-snug text-royalNight">
+                <p class="font-extrabold uppercase tracking-wider text-burgundy">Segell Oficial Reis d'Orient</p>
+                <p class="font-bold">Associació de Veïns</p>
+                <p class="font-semibold text-amber-950">Estació de França · Mollet del Vallès</p>
               </div>
             </div>
 
-            <!-- Bloc dret: Signatura de l'infant -->
             <div class="border-t border-amber-700/20 pt-2 text-center sm:border-t-0 sm:pt-0 sm:text-right">
-              <p class="font-display text-[9.5px] font-bold uppercase tracking-wider text-amber-900/90">
-                Signatura amb il·lusió
+              <p class="font-display text-[10px] font-bold uppercase tracking-wider text-amber-900/90">
+                Signatura
               </p>
               <p id="prev-firma" class="mt-0.5 font-letter text-xl font-bold text-burgundy sm:text-2xl">
                 El teu nom
@@ -1019,7 +953,8 @@ html_content = """<!DOCTYPE html>
       const bannerText = document.getElementById('status-banner-text');
       const closeBanner = document.getElementById('close-banner');
 
-      function mostrarAvis(missatge, tipus = 'info') {
+      function mostrarAvis(missatge, tipus) {
+        if (!tipus) tipus = 'info';
         banner.classList.remove('hidden');
         bannerText.textContent = missatge;
 
@@ -1033,22 +968,22 @@ html_content = """<!DOCTYPE html>
         }
       }
 
-      closeBanner.addEventListener('click', () => {
+      closeBanner.addEventListener('click', function () {
         banner.classList.add('hidden');
       });
 
-      reiButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          reiButtons.forEach((b) => b.classList.remove('selected'));
+      reiButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          reiButtons.forEach(function (b) { b.classList.remove('selected'); });
           btn.classList.add('selected');
           reiSeleccionat = btn.getAttribute('data-rei') || 'Melcior';
           actualizarVistaPrevia();
         });
       });
 
-      compButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          compButtons.forEach((b) => b.classList.remove('selected'));
+      compButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          compButtons.forEach(function (b) { b.classList.remove('selected'); });
           btn.classList.add('selected');
           comportamentSeleccionat = btn.getAttribute('data-comportament') || 'Molt bé';
           actualizarVistaPrevia();
@@ -1060,7 +995,7 @@ html_content = """<!DOCTYPE html>
         const posX = Number(fotoPosXInput.value) || 0;
         const posY = Number(fotoPosYInput.value) || 0;
 
-        fotoZoomVal.textContent = `${zoom}%`;
+        fotoZoomVal.textContent = zoom + '%';
 
         if (posX < -15) {
           fotoXVal.textContent = 'Esquerra';
@@ -1078,10 +1013,15 @@ html_content = """<!DOCTYPE html>
           fotoYVal.textContent = 'Centre';
         }
 
-        const scale = zoom / 100;
+        // 1.15x base assegura que la foto cobreixi bé l'amplada de la corona sense espais buits laterals
+        const scale = (zoom / 100) * 1.15;
         const cx = 130;
-        const cy = 155;
-        const transformStr = `translate(${posX}, ${posY}) translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})`;
+        const cy = 147.5;
+        const transformStr =
+          'translate(' + posX + ', ' + posY + ') ' +
+          'translate(' + cx + ', ' + cy + ') ' +
+          'scale(' + scale + ') ' +
+          'translate(' + (-cx) + ', ' + (-cy) + ')';
 
         prevFotoImg.setAttribute('transform', transformStr);
         miniFotoImg.setAttribute('transform', transformStr);
@@ -1097,7 +1037,7 @@ html_content = """<!DOCTYPE html>
         if (reiSeleccionat === 'Tots tres Reis') {
           prevTitolRei.textContent = "Estimats Reis d'Orient,";
         } else {
-          prevTitolRei.textContent = `Estimat Rei ${reiSeleccionat},`;
+          prevTitolRei.textContent = 'Estimat Rei ' + reiSeleccionat + ',';
         }
 
         prevNom.textContent = nom || 'el teu nom';
@@ -1105,7 +1045,7 @@ html_content = """<!DOCTYPE html>
 
         if (edat !== '') {
           const unitat = Number(edat) === 1 ? 'any' : 'anys';
-          prevEdatText.innerHTML = `, tinc <strong class="font-bold text-royalNight">${edat} ${unitat}</strong>`;
+          prevEdatText.innerHTML = ', tinc <strong class="font-bold text-royalNight">' + edat + ' ' + unitat + '</strong>';
         } else {
           prevEdatText.textContent = '';
         }
@@ -1152,7 +1092,7 @@ html_content = """<!DOCTYPE html>
         aplicarAjustFoto();
       }
 
-      fotoInput.addEventListener('change', (event) => {
+      fotoInput.addEventListener('change', function (event) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
 
@@ -1163,7 +1103,7 @@ html_content = """<!DOCTYPE html>
         }
 
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = function (e) {
           const result = e.target && e.target.result;
           if (typeof result === 'string') {
             fotoZoomInput.value = '100';
@@ -1173,18 +1113,18 @@ html_content = """<!DOCTYPE html>
             mostrarAvis('Fotografia afegida dins la corona reial! Pots ajustar el zoom i la posició si vols.', 'success');
           }
         };
-        reader.onerror = () => {
+        reader.onerror = function () {
           mostrarAvis('No s’ha pogut llegir la fotografia seleccionada.', 'error');
         };
         reader.readAsDataURL(file);
       });
 
-      btnQuitarFoto.addEventListener('click', () => {
+      btnQuitarFoto.addEventListener('click', function () {
         establirFoto('');
         mostrarAvis('Fotografia eliminada de la carta.', 'info');
       });
 
-      btnCentrarFoto.addEventListener('click', () => {
+      btnCentrarFoto.addEventListener('click', function () {
         fotoZoomInput.value = '100';
         fotoPosXInput.value = '0';
         fotoPosYInput.value = '0';
@@ -1200,19 +1140,19 @@ html_content = """<!DOCTYPE html>
         fotoZoomInput,
         fotoPosXInput,
         fotoPosYInput,
-      ].forEach((el) => {
+      ].forEach(function (el) {
         el.addEventListener('input', actualizarVistaPrevia);
         el.addEventListener('change', actualizarVistaPrevia);
       });
 
-      btnReiniciar.addEventListener('click', () => {
+      btnReiniciar.addEventListener('click', function () {
         document.getElementById('carta-form').reset();
 
-        reiButtons.forEach((b) => b.classList.remove('selected'));
+        reiButtons.forEach(function (b) { b.classList.remove('selected'); });
         reiButtons[0].classList.add('selected');
         reiSeleccionat = 'Melcior';
 
-        compButtons.forEach((b) => b.classList.remove('selected'));
+        compButtons.forEach(function (b) { b.classList.remove('selected'); });
         compButtons[0].classList.add('selected');
         comportamentSeleccionat = 'Molt bé';
 
@@ -1224,7 +1164,7 @@ html_content = """<!DOCTYPE html>
       function llancarImpressio() {
         actualizarVistaPrevia();
         mostrarAvis('Preparant la carta en 1 sol full A4 per desar en PDF o imprimir...', 'info');
-        window.setTimeout(() => {
+        window.setTimeout(function () {
           try {
             window.print();
           } catch (err) {
@@ -1241,8 +1181,3 @@ html_content = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("Fixed single-page A4 print layout in index.html")
