@@ -1,1227 +1,1248 @@
-<!DOCTYPE html>
-<html lang="ca" class="scroll-smooth">
+html_content = """<!DOCTYPE html>
+<html lang="ca">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Associació de Veïns Estació de França - Can Mulà | Mollet del Vallès</title>
-  <meta name="description" content="Associació de Veïns Estació de França - Can Mulà (Mollet del Vallès). Patge Reial 18 de desembre a Francesc Macià 70, Bon Nadal 2026, record del Pessebre de Goma EVA, propostes de cursos i alta de socis." />
+  <title>Carta als Reis d'Orient — Estació de França de Mollet</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tipografies editorials clàssiques i lectura neta -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <!-- Tipografies elegants i molt llegibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#082644',
-              light: '#123d68',
-              dark: '#041629',
-              50: '#eef3f8',
-            },
-            cream: {
-              DEFAULT: '#F9F8F4',
-              dark: '#EFECE2',
-              border: '#DFDBD0',
-            },
-            ochre: {
-              DEFAULT: '#B89B5E',
-              light: '#DEC692',
-              dark: '#8F7338',
-              soft: '#F7F1E1',
-            },
-            xmasred: {
-              DEFAULT: '#B91C1C',
-              dark: '#991B1B',
-              soft: '#FEF2F2',
-            },
-            forest: {
-              DEFAULT: '#1E4D3B',
-              light: '#2B6B53',
-              soft: '#EDF6F2',
-            }
-          },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+            letter: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
-          boxShadow: {
-            'card': '0 4px 20px -2px rgba(8, 38, 68, 0.06)',
-            'card-hover': '0 12px 28px -4px rgba(8, 38, 68, 0.12)',
-          }
-        }
-      }
-    }
+          colors: {
+            royalNight: '#0b132b',
+            royalDeep: '#132046',
+            burgundy: '#6e1625',
+            burgundyDark: '#470c17',
+            gold: '#d4af37',
+            goldLight: '#f6dc84',
+          },
+        },
+      },
+    };
   </script>
 
   <style>
+    /* Fons nocturn màgic per a la interfície d'esdeveniment */
     body {
-      background-color: #F9F8F4;
-      color: #082644;
-      font-family: 'Inter', sans-serif;
+      background-color: #0b132b;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(110, 22, 37, 0.32) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(29, 78, 216, 0.22) 0%, transparent 55%);
+      min-height: 100vh;
     }
 
-    .bg-paper-pattern {
-      background-color: #F9F8F4;
-      background-image: radial-gradient(rgba(8, 38, 68, 0.035) 1px, transparent 0);
-      background-size: 24px 24px;
+    /* Paper de la carta amb proporció A4 real (210 / 297) en vista prèvia */
+    .letter-paper {
+      aspect-ratio: 210 / 297;
+      width: 100%;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(175deg, #fffdf8 0%, #fcf7e8 55%, #f5ebd0 100%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 36px rgba(180, 140, 45, 0.12);
     }
 
-    .locomotive-wrap:hover .smoke-1 {
-      transform: translate(2px, -3px) scale(1.06);
-      transition: transform 0.5s ease-out;
-    }
-    .locomotive-wrap:hover .smoke-2 {
-      transform: translate(4px, -5px) scale(1.08);
-      transition: transform 0.7s ease-out;
-    }
-    .smoke-1, .smoke-2 {
-      transition: transform 0.45s ease-in-out;
+    /* Ombra suau per a la silueta de corona reial */
+    .crown-photo-wrap {
+      filter: drop-shadow(0 8px 18px rgba(110, 22, 37, 0.24));
     }
 
-    .bg-ig-grad {
-      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+    /* Targetes tàctils seleccionables per als Reis i comportament */
+    .option-card {
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .option-card.selected {
+      border-color: #f6dc84;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(110, 22, 37, 0.48));
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45), 0 8px 18px rgba(0, 0, 0, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Estil personalitzat per als sliders tàctils */
+    input[type="range"] {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      accent-color: #f6dc84;
+      cursor: pointer;
+    }
+
+    /* Configuració d'impressió estricta en 1 sol full A4:
+       Usant position: fixed per a #carta-documento evitem que el contingut de la columna 1
+       o els marcadors de pàgina empentin el document cap a una segona fulla A4. */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      body > header,
+      body > footer,
+      #status-banner,
+      section[aria-label="Formulari de la carta"] {
+        display: none !important;
+        visibility: hidden !important;
+      }
+
+      main,
+      #print-wrapper {
+        position: static !important;
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      #carta-documento.letter-paper {
+        position: fixed !important;
+        top: 6mm !important;
+        left: 6mm !important;
+        right: 6mm !important;
+        bottom: 6mm !important;
+        width: 198mm !important;
+        max-width: 198mm !important;
+        height: 285mm !important;
+        max-height: 285mm !important;
+        margin: 0 !important;
+        padding: 9mm 12mm !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: 2px solid #c9a236 !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid !important;
+        break-inside: avoid !important;
+        break-after: avoid !important;
+      }
+
+      #carta-documento .print-inner-frame-1 {
+        top: 2.5mm !important;
+        left: 2.5mm !important;
+        right: 2.5mm !important;
+        bottom: 2.5mm !important;
+      }
+
+      #carta-documento .print-inner-frame-2 {
+        top: 4mm !important;
+        left: 4mm !important;
+        right: 4mm !important;
+        bottom: 4mm !important;
+      }
+
+      #carta-documento header {
+        padding-bottom: 2mm !important;
+      }
+
+      #carta-documento header h2 {
+        font-size: 21pt !important;
+        line-height: 1.1 !important;
+      }
+
+      #carta-documento .letter-body-text {
+        font-size: 13pt !important;
+        line-height: 1.32 !important;
+        padding-top: 2mm !important;
+        padding-bottom: 2mm !important;
+      }
+
+      #carta-documento .greeting-photo-row {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 5mm !important;
+      }
+
+      #carta-documento .crown-print-box {
+        width: 52mm !important;
+        height: 60mm !important;
+      }
+
+      #carta-documento .wishes-section {
+        padding-top: 1.5mm !important;
+      }
+
+      #carta-documento .wish-card {
+        padding: 2.2mm 3.5mm !important;
+        border-radius: 10px !important;
+      }
+
+      #carta-documento .wish-text {
+        font-size: 12.5pt !important;
+        line-height: 1.25 !important;
+        min-height: auto !important;
+      }
+
+      #carta-documento footer {
+        font-size: 10.8pt !important;
+        line-height: 1.28 !important;
+        padding-top: 2mm !important;
+      }
+
+      #carta-documento .footer-sign-row {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-top: 2.5mm !important;
+        padding: 2mm 3mm !important;
+        gap: 4mm !important;
+      }
+
+      #carta-documento .footer-logo-box {
+        width: 14mm !important;
+        height: 14mm !important;
+      }
+
+      #carta-documento #prev-firma {
+        font-size: 16pt !important;
+        line-height: 1.15 !important;
+      }
     }
   </style>
 </head>
-<body class="bg-paper-pattern antialiased selection:bg-navy selection:text-white flex flex-col min-h-screen">
+<body class="text-slate-100 antialiased selection:bg-gold/30 selection:text-goldLight">
 
-  <!-- ===================================================================== -->
-  <!-- CAPÇALERA SUPERIOR                                                    -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+  <!-- Capçalera superior amb el logotip transparent en blanc de l'Associació -->
+  <header class="no-print sticky top-0 z-30 border-b border-gold/30 bg-royalNight/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/45 bg-royalDeep/90 p-1 shadow-md">
+          <svg viewBox="0 0 300 295" class="h-full w-full text-white" fill="currentColor" aria-label="Associació de Veïns Estació de França">
+            <defs>
+              <path id="header-arc-top" d="M 38,162 A 112,112 0 1,1 262,162" />
+            </defs>
+            <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+            <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
+              <textPath href="#header-arc-top" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
+            </text>
+            <g transform="translate(86, 86) scale(0.85)">
+              <circle cx="52" cy="14" r="11" />
+              <circle cx="67" cy="11" r="14" />
+              <circle cx="83" cy="13" r="9" />
+              <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
+              <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
+              <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
+              <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
+              <rect x="94" y="34" width="34" height="42" />
+              <rect x="90" y="30" width="42" height="5" rx="2" />
+              <rect x="102" y="42" width="18" height="16" fill="#132046" />
+              <rect x="28" y="76" width="106" height="6" />
+              <polygon points="32,82 14,104 32,104" />
+              <line x1="25" y1="88" x2="25" y2="104" stroke="#132046" stroke-width="2.5" />
+              <line x1="20" y1="94" x2="20" y2="104" stroke="#132046" stroke-width="2.5" />
+              <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+              <circle cx="52" cy="94" r="4.5" />
+              <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+              <circle cx="96" cy="94" r="4.5" />
+              <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
+              <rect x="128" y="88" width="10" height="4" />
+              <rect x="136" y="84" width="4" height="12" />
+            </g>
+            <text x="150" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+            <line x1="46" y1="242" x2="254" y2="242" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="M 150,266 C 142,262 135,264 132,268 C 138,270 145,269 150,266 Z" />
+            <path d="M 150,266 C 158,262 165,264 168,268 C 162,270 155,269 150,266 Z" />
+            <path d="M 150,265 C 146,257 141,254 137,254 C 139,259 144,263 150,265 Z" />
+            <path d="M 150,265 C 154,257 159,254 163,254 C 161,259 156,263 150,265 Z" />
+          </svg>
+        </div>
 
-        <!-- Marca amb locomotora clàssica -->
-        <a href="#inici" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cream border border-cream-border flex items-center justify-center p-1.5 group-hover:border-navy transition-colors">
-            <svg viewBox="0 0 120 105" class="w-full h-full fill-navy" aria-hidden="true">
-              <circle cx="48" cy="24" r="6.5" />
-              <circle cx="57" cy="17" r="9.5" />
-              <circle cx="71" cy="14" r="12.5" />
-              <polygon points="39,31 55,31 52,47 42,47" />
-              <path d="M63,47 A8,8 0 0,1 79,47 Z" />
-              <rect x="36" y="47" width="48" height="24" rx="1" />
-              <rect x="36" y="51" width="48" height="2" fill="#F9F8F4" />
-              <path d="M34,48 C24,48 24,70 34,70 Z" />
-              <path d="M82,34 L106,34 C108,34 108,38 105,39 L103,41 L103,71 L82,71 Z" />
-              <rect x="88" y="40" width="10" height="13" rx="1" fill="#F9F8F4" />
-              <polygon points="35,73 35,88 18,88 28,73" />
-              <line x1="25" y1="86" x2="30" y2="76" stroke="#F9F8F4" stroke-width="2" />
-              <line x1="30" y1="86" x2="33" y2="76" stroke="#F9F8F4" stroke-width="2" />
-              <rect x="103" y="76" width="5" height="4" />
-              <rect x="108" y="73" width="2.5" height="10" rx="1" />
-              <circle cx="53" cy="80" r="12" />
-              <circle cx="87" cy="80" r="12" />
-              <circle cx="53" cy="80" r="5.5" fill="#F9F8F4" />
-              <circle cx="87" cy="80" r="5.5" fill="#F9F8F4" />
-              <rect x="51" y="78" width="38" height="4" rx="2" fill="#082644" />
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-serif font-bold text-navy text-sm sm:text-base leading-tight">
-              AVV Estació de França
-            </span>
-            <span class="text-xs font-semibold text-ochre-dark tracking-wide">
-              Can Mulà · Mollet del Vallès
-            </span>
-          </div>
-        </a>
-
-        <!-- Navegació escriptori -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-navy/85">
-          <a href="#agenda" class="hover:text-xmasred transition-colors" data-i18n="nav_agenda">Agenda d'Actes</a>
-          <a href="#nadal2026" class="hover:text-forest transition-colors" data-i18n="nav_nadal">Bon Nadal 2026</a>
-          <a href="#cursos" class="hover:text-navy transition-colors" data-i18n="nav_cursos">Idees de Cursos</a>
-          <a href="#socis" class="hover:text-navy transition-colors" data-i18n="nav_socis">Socis</a>
-          <a href="#pessebre-record" class="hover:text-ochre-dark transition-colors" data-i18n="nav_belen">Record Pessebre</a>
-        </nav>
-
-        <!-- Instagram + Idioma + Botó Mòbil -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <a href="https://www.instagram.com/avvestaciondefrancia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-xmasred-soft border border-xmasred/25 text-xmasred hover:bg-xmasred hover:text-white text-xs font-semibold transition-all" aria-label="Instagram oficial">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <span class="hidden sm:inline">Instagram</span>
-          </a>
-
-          <div class="inline-flex rounded-xl border border-cream-border bg-cream p-0.5 text-xs font-semibold" role="group" aria-label="Idioma">
-            <button type="button" onclick="setLanguage('ca')" id="btn-lang-ca" class="px-2.5 py-1.5 rounded-lg bg-navy text-white transition-all">CAT</button>
-            <button type="button" onclick="setLanguage('es')" id="btn-lang-es" class="px-2.5 py-1.5 rounded-lg text-navy/70 hover:text-navy transition-all">CAS</button>
-          </div>
-
-          <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl border border-cream-border text-navy hover:bg-cream" aria-label="Menú">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+        <div>
+          <h1 class="font-display text-base font-bold tracking-wide text-goldLight sm:text-xl">
+            Carta als Reis d'Orient
+          </h1>
+          <p class="text-xs font-medium text-amber-200/90 sm:text-sm">
+            Estació de França de Mollet · Associació de Veïns
+          </p>
         </div>
       </div>
 
-      <!-- Menú mòbil -->
-      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-cream-border space-y-1">
-        <a href="#agenda" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_agenda">Agenda d'Actes</a>
-        <a href="#nadal2026" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_nadal">Bon Nadal 2026</a>
-        <a href="#cursos" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_cursos">Idees de Cursos</a>
-        <a href="#socis" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_socis">Socis</a>
-        <a href="#pessebre-record" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_belen">Record Pessebre</a>
-      </div>
+      <button
+        type="button"
+        id="btn-reiniciar"
+        class="rounded-2xl border border-slate-500 bg-slate-800/90 px-4 py-2.5 text-xs font-bold text-slate-100 transition hover:border-gold hover:bg-slate-700 active:scale-[0.98] sm:text-sm"
+      >
+        Esborrar tot
+      </button>
     </div>
   </header>
 
-  <main id="inici" class="flex-grow">
+  <!-- Missatge informatiu en pantalla -->
+  <div id="status-banner" class="no-print mx-auto mt-3 hidden max-w-6xl px-4 sm:px-6">
+    <div id="status-banner-box" class="flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg">
+      <span id="status-banner-text"></span>
+      <button type="button" id="close-banner" class="ml-4 rounded-lg bg-black/25 px-3 py-1 text-xs font-bold">
+        Tancar
+      </button>
+    </div>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- 1. HERO INSTITUCIONAL + CARTELL PATGE REIAL 18/12                     -->
-    <!-- ===================================================================== -->
-    <section class="relative overflow-hidden border-b border-cream-border bg-gradient-to-b from-white via-cream to-cream-dark/45">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+  <!-- Cos principal: Formulari gran per a mòbil + Vista prèvia A4 de la Carta -->
+  <main class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-start">
 
-          <!-- Identitat i presentació del barri -->
-          <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cream-border shadow-xs">
-              <span class="w-2 h-2 rounded-full bg-xmasred"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-navy" data-i18n="hero_barri">
-                Estació de França - Can Mulà · Mollet del Vallès
+    <!-- COLUMNA 1: FORMULARI AMB REQUADRES GRANS I TÀCTILS -->
+    <section
+      aria-label="Formulari de la carta"
+      class="no-print space-y-6 rounded-3xl border-2 border-gold/30 bg-royalDeep/90 p-5 shadow-2xl sm:p-7 lg:col-span-6"
+    >
+      <div class="border-b border-gold/20 pb-4">
+        <span class="inline-block rounded-full border border-gold/40 bg-burgundy/70 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-goldLight">
+          Esdeveniment Reis d'Orient
+        </span>
+        <h2 class="mt-2.5 font-display text-xl font-bold text-white sm:text-2xl">
+          Omple la teva Carta Màgica
+        </h2>
+        <p class="mt-1 text-sm text-slate-300">
+          Tria el teu Rei favorit, posa la teva foto dins la corona i escriu els teus 3 desitjos.
+        </p>
+      </div>
+
+      <form id="carta-form" class="space-y-6" novalidate>
+
+        <!-- 1. SELECCIÓ VISUAL DELS 3 REIS MAGS + OPCIÓ TOTS TRES REIS -->
+        <div>
+          <label class="mb-2.5 block text-sm font-bold uppercase tracking-wider text-goldLight">
+            1. Tria el teu Rei Mag *
+          </label>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="Tria el teu Rei Mag">
+            <button
+              type="button"
+              data-rei="Melcior"
+              class="rei-card option-card selected flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/20 text-amber-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
               </span>
+              <span class="font-display text-sm font-extrabold text-white">Melcior</span>
+            </button>
+
+            <button
+              type="button"
+              data-rei="Gaspar"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/20 text-emerald-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Gaspar</span>
+            </button>
+
+            <button
+              type="button"
+              data-rei="Baltasar"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-rose-400/60 bg-rose-500/20 text-rose-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Baltasar</span>
+            </button>
+
+            <button
+              type="button"
+              data-rei="Tots tres Reis"
+              class="rei-card option-card flex flex-col items-center justify-center rounded-2xl border-2 border-slate-600 bg-royalNight/90 p-3.5 text-center focus:outline-none"
+            >
+              <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/20 text-sky-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 1.5l2.75 6.35L21.5 9l-5 4.55L17.85 20.5 12 16.95 6.15 20.5 7.5 13.55 2.5 9l6.75-1.15L12 1.5z"/>
+                </svg>
+              </span>
+              <span class="font-display text-sm font-extrabold text-white">Tots tres</span>
+              <span class="mt-0.5 text-[11px] font-medium text-sky-200/80">Reis d'Orient</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. DADES DE L'INFANT I UBICACIÓ FIXA BLOQUEJADA -->
+        <div class="space-y-4">
+          <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+            2. Les teves dades *
+          </span>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="sm:col-span-2">
+              <label for="nom" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                El teu nom
+              </label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                maxlength="55"
+                placeholder="Escriu el teu nom..."
+                class="w-full rounded-2xl border-2 border-slate-500 bg-royalNight px-4 py-4 text-lg font-semibold text-white placeholder-slate-400 transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/25"
+              />
             </div>
 
-            <!-- Logotip locomotora + nom complet -->
-            <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
-              <div class="locomotive-wrap w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-cream-border shadow-card p-2.5 flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 120 105" class="w-full h-full fill-navy" aria-label="Locomotora Estació de França">
-                  <circle class="smoke-1" cx="48" cy="24" r="6.5" />
-                  <circle class="smoke-1" cx="57" cy="17" r="9.5" />
-                  <circle class="smoke-2" cx="71" cy="14" r="12.5" />
-                  <polygon points="39,31 55,31 52,47 42,47" />
-                  <path d="M63,47 A8,8 0 0,1 79,47 Z" />
-                  <rect x="36" y="47" width="48" height="24" rx="1" />
-                  <rect x="36" y="51" width="48" height="2" fill="#FFFFFF" />
-                  <path d="M34,48 C24,48 24,70 34,70 Z" />
-                  <path d="M82,34 L106,34 C108,34 108,38 105,39 L103,41 L103,71 L82,71 Z" />
-                  <rect x="88" y="40" width="10" height="13" rx="1" fill="#FFFFFF" />
-                  <polygon points="35,73 35,88 18,88 28,73" />
-                  <line x1="25" y1="86" x2="30" y2="76" stroke="#FFFFFF" stroke-width="2" />
-                  <line x1="30" y1="86" x2="33" y2="76" stroke="#FFFFFF" stroke-width="2" />
-                  <rect x="103" y="76" width="5" height="4" />
-                  <rect x="108" y="73" width="2.5" height="10" rx="1" />
-                  <circle cx="53" cy="80" r="12" />
-                  <circle cx="87" cy="80" r="12" />
-                  <circle cx="53" cy="80" r="5.5" fill="#FFFFFF" />
-                  <circle cx="87" cy="80" r="5.5" fill="#FFFFFF" />
-                  <rect x="51" y="78" width="38" height="4" rx="2" fill="#082644" />
+            <div>
+              <label for="edat" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">
+                Edat (anys)
+              </label>
+              <input
+                type="number"
+                id="edat"
+                name="edat"
+                min="0"
+                max="99"
+                inputmode="numeric"
+                placeholder="Ex. 7"
+                class="w-full rounded-2xl border-2 border-slate-500 bg-royalNight px-4 py-4 text-lg font-semibold text-white placeholder-slate-400 transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/25"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="ubicacio-fixa" class="mb-1.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300">
+              <span>Lloc des d'on s'envia la carta</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-goldLight">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                Ubicació oficial fixa
+              </span>
+            </label>
+            <input
+              type="text"
+              id="ubicacio-fixa"
+              value="Estació de França de Mollet"
+              readonly
+              disabled
+              class="w-full cursor-not-allowed rounded-2xl border-2 border-gold/40 bg-royalNight/60 px-4 py-3.5 text-base font-bold text-goldLight opacity-95"
+            />
+          </div>
+        </div>
+
+        <!-- 3. FOTOGRAFIA AMB SILUETA DE CORONA ALARGADA I CONTROLS DE ZOOM I ENQUADRAMENT -->
+        <div class="rounded-3xl border-2 border-gold/30 bg-royalNight/85 p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+              3. La teva foto dins la Corona Reial
+            </span>
+            <button
+              type="button"
+              id="btn-quitar-foto"
+              class="hidden rounded-xl bg-rose-900/80 px-3 py-1.5 text-xs font-bold text-rose-100 hover:bg-rose-800"
+            >
+              Treure foto
+            </button>
+          </div>
+
+          <div class="mt-3 flex flex-col items-center gap-4 sm:flex-row">
+            <div class="crown-photo-wrap flex h-36 w-32 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 260 295" class="h-full w-full" aria-label="Miniatura de la fotografia dins la corona">
+                <defs>
+                  <clipPath id="mini-crown-clip">
+                    <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
+                  </clipPath>
+                </defs>
+                <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" fill="#132046" />
+                <g clip-path="url(#mini-crown-clip)">
+                  <image
+                    id="mini-foto-img"
+                    href=""
+                    x="0"
+                    y="20"
+                    width="260"
+                    height="268"
+                    preserveAspectRatio="xMidYMid slice"
+                    class="hidden"
+                  />
+                </g>
+                <g id="mini-foto-placeholder">
+                  <text x="130" y="172" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18" font-weight="600">
+                    Sense foto
+                  </text>
+                </g>
+                <path
+                  d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="6.5"
+                  stroke-linejoin="round"
+                />
+                <circle cx="10" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                <circle cx="130" cy="16" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                <circle cx="250" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div class="w-full flex-1">
+              <label
+                for="foto-input"
+                class="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-gold to-amber-400 px-5 py-4 text-center text-base font-extrabold text-royalNight shadow-lg transition hover:brightness-105 active:scale-[0.99]"
+              >
+                <svg class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Fer foto o triar de la galeria</span>
+              </label>
+              <input
+                type="file"
+                id="foto-input"
+                accept="image/*"
+                class="sr-only"
+              />
+              <p class="mt-2 text-center text-xs text-slate-400 sm:text-left">
+                Puja una foto i ajusta la mida i posició perquè la cara es vegi perfecta dins la corona.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-3.5 border-t border-slate-700/80 pt-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-goldLight">
+                Ajusta la foto dins la corona
+              </span>
+              <button
+                type="button"
+                id="btn-centrar-foto"
+                class="rounded-lg border border-slate-600 bg-royalDeep px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-gold hover:text-goldLight"
+              >
+                Centrar foto
+              </button>
+            </div>
+
+            <div>
+              <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                <label for="foto-zoom">Zoom (ampliar o reduir)</label>
+                <span id="foto-zoom-val" class="font-bold text-goldLight">100%</span>
+              </div>
+              <input
+                type="range"
+                id="foto-zoom"
+                min="80"
+                max="200"
+                value="100"
+                class="w-full"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                  <label for="foto-pos-x">Moure esquerra / dreta (X)</label>
+                  <span id="foto-x-val" class="font-bold text-goldLight">Centre</span>
+                </div>
+                <input
+                  type="range"
+                  id="foto-pos-x"
+                  min="-80"
+                  max="80"
+                  value="0"
+                  class="w-full"
+                />
+              </div>
+
+              <div>
+                <div class="mb-1 flex justify-between text-xs font-medium text-slate-200">
+                  <label for="foto-pos-y">Moure amunt / avall (Y)</label>
+                  <span id="foto-y-val" class="font-bold text-goldLight">Centre</span>
+                </div>
+                <input
+                  type="range"
+                  id="foto-pos-y"
+                  min="-90"
+                  max="90"
+                  value="0"
+                  class="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. COMPORTAMENT D'AQUEST ANY -->
+        <div>
+          <label class="mb-2.5 block text-sm font-bold uppercase tracking-wider text-goldLight">
+            4. Com t'has portat aquest any?
+          </label>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Comportament aquest any">
+            <button
+              type="button"
+              data-comportament="Molt bé"
+              class="comp-card option-card selected rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              ⭐ Molt bé
+            </button>
+            <button
+              type="button"
+              data-comportament="Bé"
+              class="comp-card option-card rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              😊 Bé
+            </button>
+            <button
+              type="button"
+              data-comportament="M'he esforçat molt"
+              class="comp-card option-card rounded-2xl border-2 border-slate-600 bg-royalNight/90 px-4 py-3.5 text-center text-sm font-extrabold text-white"
+            >
+              💪 M'he esforçat molt
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. ELS 3 REQUADRES GRANS PER ALS REGALS (1, 2, 3) -->
+        <div class="space-y-4">
+          <span class="block text-sm font-bold uppercase tracking-wider text-goldLight">
+            5. Els teus 3 desitjos o regals *
+          </span>
+
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-1" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">1</span>
+              <span>Primer desig o regal</span>
+            </label>
+            <textarea
+              id="regal-1"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 1..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-2" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">2</span>
+              <span>Segon desig o regal</span>
+            </label>
+            <textarea
+              id="regal-2"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 2..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-royalNight/90 p-3.5">
+            <label for="regal-3" class="mb-1.5 flex items-center gap-2.5 text-sm font-extrabold text-goldLight">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm font-black text-royalNight">3</span>
+              <span>Tercer desig o regal</span>
+            </label>
+            <textarea
+              id="regal-3"
+              rows="2"
+              maxlength="140"
+              placeholder="Escriu aquí el teu regal número 3..."
+              class="w-full rounded-xl border border-slate-600 bg-royalDeep/90 px-3.5 py-3 text-base font-medium text-white placeholder-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- BOTÓ GRAN VERMELL D'IMPRESSIÓ / DESAR EN PDF -->
+        <div class="pt-2">
+          <button
+            type="button"
+            id="btn-imprimir"
+            class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/70 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-5 text-lg font-extrabold text-white shadow-xl shadow-rose-950/60 transition hover:brightness-110 active:scale-[0.99]"
+          >
+            <svg class="h-7 w-7 shrink-0 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>PDF de record i Enviar als Reis Mags</span>
+          </button>
+          <p class="mt-2.5 text-center text-xs text-slate-300">
+            Al prémer, selecciona <strong>“Desar com a PDF”</strong> (format A4, 1 full) o la impressora.
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <!-- COLUMNA 2: VISTA PRÈVIA EN TEMPS REAL DE LA CARTA EN PROPORCIÓ A4 -->
+    <section
+      id="print-wrapper"
+      aria-label="Vista prèvia de la carta"
+      class="lg:col-span-6"
+    >
+      <div class="no-print mb-3 flex items-center justify-between px-1">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goldLight">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          Vista prèvia en proporció A4
+        </span>
+        <span class="text-xs text-slate-300">1 full A4 complet (210 × 297 mm)</span>
+      </div>
+
+      <!-- FULL DE LA CARTA EN PROPORCIÓ A4 -->
+      <article
+        id="carta-documento"
+        class="letter-paper relative overflow-hidden rounded-3xl p-5 text-slate-900 sm:p-7"
+      >
+        <!-- Marcs ornamentals interiors -->
+        <div class="print-inner-frame-1 pointer-events-none absolute inset-3 rounded-2xl border border-amber-600/35"></div>
+        <div class="print-inner-frame-2 pointer-events-none absolute inset-4 rounded-xl border border-amber-500/20"></div>
+
+        <!-- Capçalera Reial de la Carta -->
+        <header class="relative z-10 border-b-2 border-amber-700/25 pb-3 text-center">
+          <div class="mx-auto mb-1 flex items-center justify-center gap-3 text-amber-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+            </svg>
+            <svg class="h-6 w-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5l2.75 6.35L21.5 9l-5 4.55L17.85 20.5 12 16.95 6.15 20.5 7.5 13.55 2.5 9l6.75-1.15L12 1.5z"/>
+            </svg>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1.5 9h-13L4 7z"/>
+            </svg>
+          </div>
+
+          <p class="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy sm:text-xs">
+            Estació de França de Mollet · Nit Màgica de Reis
+          </p>
+
+          <h2 id="prev-titol-rei" class="mt-0.5 font-display text-xl font-extrabold text-royalNight sm:text-2xl">
+            Estimat Rei Melcior,
+          </h2>
+        </header>
+
+        <!-- Cos Central de la Carta -->
+        <div class="letter-body-text relative z-10 my-auto space-y-3 py-2 font-letter text-base leading-snug text-slate-800 sm:text-lg">
+
+          <!-- Salutació + Fotografia dins de Corona Reial ALLARGADA -->
+          <div class="greeting-photo-row flex flex-col-reverse items-center gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="w-full flex-1 space-y-2">
+              <p class="font-bold text-royalNight">
+                Estimats Reis d'Orient,
+              </p>
+              <p>
+                Em dic <strong id="prev-nom" class="border-b-2 border-dotted border-amber-700/60 px-1 font-bold text-burgundy">el teu nom</strong><span id="prev-edat-text"></span> i us escric aquesta carta amb molta il·lusió des de l'<strong>Estació de França de Mollet</strong>.
+              </p>
+              <p>
+                Aquest any m'he portat <strong id="prev-comportament" class="font-bold text-burgundy">molt bé</strong> i espero amb alegria la vostra arribada.
+              </p>
+            </div>
+
+            <div class="crown-photo-wrap shrink-0">
+              <div class="crown-print-box relative h-60 w-52 sm:h-64 sm:w-56">
+                <svg viewBox="0 0 260 295" class="h-full w-full overflow-visible" aria-label="Fotografia dins de corona reial">
+                  <defs>
+                    <clipPath id="carta-crown-clip">
+                      <path d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z" />
+                    </clipPath>
+                    <linearGradient id="crown-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f5d773" />
+                      <stop offset="50%" stop-color="#c99b26" />
+                      <stop offset="100%" stop-color="#8c6411" />
+                    </linearGradient>
+                  </defs>
+
+                  <path
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
+                    fill="#f8edd1"
+                  />
+
+                  <g clip-path="url(#carta-crown-clip)">
+                    <image
+                      id="prev-foto-img"
+                      href=""
+                      x="0"
+                      y="20"
+                      width="260"
+                      height="268"
+                      preserveAspectRatio="xMidYMid slice"
+                      class="hidden"
+                    />
+                  </g>
+
+                  <g id="prev-foto-vacio">
+                    <circle cx="130" cy="164" r="26" fill="#e9d5a1" opacity="0.75" />
+                    <path
+                      d="M121 159h3l2-3h8l2 3h3a2 2 0 012 2v9a2 2 0 01-2 2h-18a2 2 0 01-2-2v-9a2 2 0 012-2zm9 9a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
+                      fill="#8c5a18"
+                    />
+                    <text x="130" y="208" text-anchor="middle" fill="#6e1625" font-family="Inter, sans-serif" font-size="14" font-weight="700">
+                      La teva foto aquí
+                    </text>
+                  </g>
+
+                  <path
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
+                    fill="none"
+                    stroke="url(#crown-gold-grad)"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 22,268 L 10,66 L 74,104 L 130,22 L 186,104 L 250,66 L 238,268 Q 130,288 22,268 Z"
+                    fill="none"
+                    stroke="#6e1625"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M 24,254 Q 130,272 236,254"
+                    fill="none"
+                    stroke="#6e1625"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="10" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
+                  <circle cx="130" cy="16" r="10" fill="#f6dc84" stroke="#6e1625" stroke-width="2.2" />
+                  <circle cx="250" cy="60" r="8" fill="#f6dc84" stroke="#6e1625" stroke-width="2" />
                 </svg>
               </div>
-              <div>
-                <p class="font-serif font-bold text-xs sm:text-sm uppercase tracking-widest text-ochre-dark">
-                  Associació de Veïns
-                </p>
-                <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-navy leading-tight mt-0.5" data-i18n="hero_title">
-                  Fem barri, compartim el Nadal
-                </h1>
-              </div>
-            </div>
-
-            <p class="text-sm sm:text-base text-navy/80 leading-relaxed max-w-xl mx-auto lg:mx-0" data-i18n="hero_desc">
-              Espai veïnal de l'Estació de França i Can Mulà. Vine a portar la carta al Patge Reial, felicita les festes amb el veïnat, proposa cursos i fes-te soci.
-            </p>
-
-            <!-- Botons d'acció directa -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-              <a href="#agenda" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-xmasred text-white text-sm font-semibold shadow-card hover:bg-xmasred-dark transition-all">
-                <span>👑</span>
-                <span data-i18n="btn_go_patge">Patge Reial · 18/12 (18:00 h)</span>
-              </a>
-              <a href="#socis" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-all">
-                <span data-i18n="btn_go_socis">Fer-me Soci / Simpatitzant</span>
-              </a>
-              <a href="https://www.instagram.com/avvestaciondefrancia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-cream-border text-navy text-sm font-semibold hover:border-xmasred hover:text-xmasred transition-all">
-                <span>@avvestaciondefrancia</span>
-                <span>↗</span>
-              </a>
             </div>
           </div>
 
-          <!-- Cartell Destacat Proper Acte: Patge Reial 18/12 a les 18:00 h -->
-          <div class="lg:col-span-6">
-            <div class="rounded-3xl bg-cream border-2 border-ochre/50 shadow-card overflow-hidden">
-              <div class="p-6 sm:p-8 text-center relative">
-                <div class="inline-block px-3 py-1 rounded-full bg-ochre-soft text-ochre-dark text-xs font-bold uppercase tracking-wider mb-3" data-i18n="poster_top">
-                  Proper Acte Destacat
-                </div>
+          <!-- ELS 3 REQUADRES DE REGALS A LA CARTA -->
+          <div class="wishes-section space-y-2 pt-1">
+            <h3 class="text-center font-display text-[11px] font-extrabold uppercase tracking-widest text-burgundy sm:text-xs">
+              Els meus 3 desitjos per a aquesta Nit de Reis
+            </h3>
 
-                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-navy tracking-tight leading-none" data-i18n="poster_q1">
-                  T'HAS PORTAT BÉ?
-                </h2>
-
-                <p class="mt-3 text-xs sm:text-sm font-bold uppercase tracking-wide text-navy max-w-md mx-auto" data-i18n="poster_sub">
-                  PORTA LA TEVA CARTA AL PATGE REIAL I PREN UNA XOCOLATA CALENTA!
-                </p>
-
-                <!-- Escena il·lustrada Patge Reial, bústia, tren i xocolata calenta -->
-                <div class="my-5 flex justify-center">
-                  <svg viewBox="0 0 360 155" class="w-full max-w-sm h-auto" aria-label="Patge Reial, bústia reial, tren i xocolata calenta">
-                    <line x1="15" y1="142" x2="345" y2="142" stroke="#082644" stroke-width="3" stroke-linecap="round" />
-                    <g transform="translate(175, 42)" fill="#082644">
-                      <rect x="8" y="32" width="120" height="22" rx="2" fill="#1E4D3B" />
-                      <rect x="14" y="36" width="12" height="8" rx="1" fill="#F9F8F4" />
-                      <rect x="32" y="36" width="12" height="8" rx="1" fill="#F9F8F4" />
-                      <rect x="50" y="36" width="12" height="8" rx="1" fill="#F9F8F4" />
-                      <rect x="68" y="36" width="12" height="8" rx="1" fill="#F9F8F4" />
-                      <rect x="86" y="36" width="12" height="8" rx="1" fill="#F9F8F4" />
-                      <circle cx="28" cy="58" r="7" />
-                      <circle cx="96" cy="58" r="7" />
-                      <rect x="132" y="24" width="36" height="30" rx="2" />
-                      <rect x="146" y="12" width="9" height="14" />
-                      <circle cx="152" cy="6" r="5" fill="#DEC692" />
-                      <circle cx="162" cy="4" r="7" fill="#DEC692" />
-                      <circle cx="142" cy="58" r="8" />
-                      <circle cx="160" cy="58" r="8" />
-                    </g>
-                    <g transform="translate(172, 62)">
-                      <path d="M8,22 A22,22 0 0,1 52,22 L52,78 L8,78 Z" fill="#B91C1C" stroke="#082644" stroke-width="2.5" />
-                      <rect x="14" y="28" width="32" height="7" rx="2" fill="#B89B5E" />
-                      <polygon points="22,16 26,10 30,15 34,10 38,16" fill="#FBBF24" />
-                    </g>
-                    <g transform="translate(46, 20)">
-                      <path d="M22,68 L62,68 L72,120 L12,120 Z" fill="#991B1B" />
-                      <path d="M26,68 L58,68 L62,120 L22,120 Z" fill="#1E4D3B" />
-                      <rect x="24" y="88" width="36" height="6" fill="#B89B5E" />
-                      <circle cx="42" cy="46" r="16" fill="#C68652" />
-                      <path d="M25,40 Q42,20 59,40 Q52,32 42,32 Q32,32 25,40 Z" fill="#F9F8F4" />
-                      <circle cx="42" cy="31" r="4" fill="#B91C1C" />
-                      <path d="M44,27 Q52,14 58,18 Q52,26 45,30 Z" fill="#FBBF24" />
-                      <circle cx="37" cy="45" r="1.8" fill="#082644" />
-                      <circle cx="47" cy="45" r="1.8" fill="#082644" />
-                      <path d="M37,52 Q42,56 47,52" fill="none" stroke="#082644" stroke-width="2" stroke-linecap="round" />
-                      <g transform="translate(64, 72) rotate(-10)">
-                        <rect x="0" y="0" width="34" height="22" rx="2" fill="#FFFDF7" stroke="#082644" stroke-width="2" />
-                        <polyline points="0,0 17,13 34,0" fill="none" stroke="#082644" stroke-width="1.8" />
-                        <circle cx="17" cy="12" r="3" fill="#B91C1C" />
-                      </g>
-                    </g>
-                    <g transform="translate(268, 92)">
-                      <path d="M8,16 L46,16 L42,42 C41,47 13,47 12,42 Z" fill="#FFFDF7" stroke="#082644" stroke-width="2.5" />
-                      <path d="M45,21 C54,21 54,36 43,36" fill="none" stroke="#082644" stroke-width="2.5" />
-                      <rect x="29" y="4" width="5" height="16" rx="1.5" transform="rotate(18 29 4)" fill="#8F7338" />
-                      <path d="M18,10 Q15,4 19,0" fill="none" stroke="#B89B5E" stroke-width="2" stroke-linecap="round" />
-                      <path d="M26,9 Q23,3 27,-1" fill="none" stroke="#B89B5E" stroke-width="2" stroke-linecap="round" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Franja inferior del cartell amb data i lloc -->
-              <div class="bg-navy px-5 py-5 text-center">
-                <div class="inline-block w-full max-w-md rounded-2xl bg-cream border-2 border-ochre px-4 py-3">
-                  <div class="font-extrabold text-navy text-sm sm:text-base tracking-wide" data-i18n="poster_date">
-                    DIVENDRES 18 DE DESEMBRE · 18.00 H
-                  </div>
-                  <div class="font-bold text-xmasred text-sm sm:text-base mt-0.5">
-                    FRANCESC MACIÀ, 70
-                  </div>
-                  <div class="text-xs font-semibold text-navy/85 mt-1" data-i18n="poster_extras">
-                    MÚSICA, BÚSTIA REIAL I XOCOLATA PER A TOTHOM!
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 2. AGENDA D'ACTES (PATGE REIAL + AFEGIR ACTES)                        -->
-    <!-- ===================================================================== -->
-    <section id="agenda" class="py-12 sm:py-16 bg-white border-b border-cream-border">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-xmasred" data-i18n="agenda_kicker">Calendari del Barri</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="agenda_heading">Agenda d'Actes</h2>
-            <p class="text-sm text-navy/75 mt-1" data-i18n="agenda_sub">
-              Proper acte destacat: Patge Reial el divendres 18 de desembre a les 18:00 h a Francesc Macià, 70.
-            </p>
-          </div>
-          <button type="button" onclick="toggleAddEventForm()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light transition-colors">
-            <span>+</span>
-            <span data-i18n="btn_add_event">Afegir acte</span>
-          </button>
-        </div>
-
-        <!-- Formulari desplegable per afegir actes següents -->
-        <div id="add-event-panel" class="hidden mb-8 p-5 sm:p-6 rounded-2xl bg-cream border border-cream-border">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-serif font-bold text-lg text-navy" data-i18n="add_event_title">Afegir un nou acte a l'agenda</h3>
-            <button type="button" onclick="toggleAddEventForm()" class="text-navy/60 hover:text-navy text-sm font-bold">✕</button>
-          </div>
-          <form id="new-event-form" onsubmit="handleAddEvent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div>
-              <label for="ev-date" class="block text-xs font-semibold text-navy mb-1" data-i18n="lbl_ev_date">Data *</label>
-              <input type="date" id="ev-date" required class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
-            </div>
-            <div>
-              <label for="ev-time" class="block text-xs font-semibold text-navy mb-1" data-i18n="lbl_ev_time">Hora *</label>
-              <input type="text" id="ev-time" required placeholder="18:00 h" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
-            </div>
-            <div>
-              <label for="ev-title" class="block text-xs font-semibold text-navy mb-1" data-i18n="lbl_ev_title">Acte *</label>
-              <input type="text" id="ev-title" required placeholder="Títol de l'acte" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
-            </div>
-            <div>
-              <label for="ev-place" class="block text-xs font-semibold text-navy mb-1" data-i18n="lbl_ev_place">Lloc *</label>
-              <input type="text" id="ev-place" required placeholder="Francesc Macià, 70" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
-            </div>
-            <div class="sm:col-span-2 lg:col-span-4 flex justify-end gap-3 pt-1">
-              <button type="button" onclick="resetDefaultEvents()" class="px-4 py-2 rounded-xl border border-cream-border bg-white text-xs font-semibold text-navy/70 hover:text-navy" data-i18n="btn_reset_events">Restaurar agenda</button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light" data-i18n="btn_save_event">Guardar acte</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Llistat d'actes -->
-        <div id="events-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. BON NADAL 2026 (FOTO OFICIAL EN PERSONA DEL VEÏNAT)                -->
-    <!-- ===================================================================== -->
-    <section id="nadal2026" class="py-12 sm:py-16 border-b border-cream-border">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-forest" data-i18n="nadal_kicker">Felicitació Oficial del Veïnat</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="nadal_heading">Bon Nadal 2026 · Estació de França i Can Mulà</h2>
-          </div>
-          <label class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-soft border border-forest/30 text-forest hover:bg-forest hover:text-white text-xs sm:text-sm font-semibold cursor-pointer transition-all">
-            <span>📷</span>
-            <span data-i18n="btn_upload_photo">Seleccionar foto oficial (JPG)</span>
-            <input type="file" id="bon-nadal-photo-input" accept="image/*" class="hidden" onchange="handleBonNadalPhotoUpload(event)" />
-          </label>
-        </div>
-
-        <!-- Postal / Foto grupal oficial en persona BON NADAL 2026 -->
-        <div class="bg-white rounded-3xl border border-cream-border shadow-card overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-7 relative bg-navy-dark min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden">
-              <img
-                id="bon-nadal-official-img"
-                src="BON NADAL 26 (2).jpg.jpeg"
-                alt="BON NADAL 2026 us desitgen els veïns de L'ESTACIÓ DE FRANCIA"
-                class="w-full h-full object-cover"
-                onerror="handleBonNadalImgError()"
-              />
-              <!-- Fallback net només si l'arxiu local encara no s'ha pujat al repositori -->
-              <div id="bon-nadal-fallback" class="hidden w-full h-full p-6 text-center flex-col items-center justify-center bg-gradient-to-br from-navy via-navy-dark to-forest text-white space-y-3">
-                <div class="font-serif font-extrabold text-2xl sm:text-3xl tracking-wide">
-                  <span class="text-red-400">BON</span> <span class="text-emerald-300">NADAL</span> <span class="text-red-400">2</span><span class="text-emerald-300">0</span><span class="text-red-400">2</span><span class="text-emerald-300">6</span>
-                </div>
-                <p class="font-serif italic text-base sm:text-lg text-cream">
-                  us desitgen els veïns de <span class="font-bold not-italic">L'ESTACIÓ DE FRANCIA</span>
-                </p>
-                <p class="text-xs text-white/75 max-w-md" data-i18n="nadal_fallback_hint">
-                  Puja la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositori de GitHub o selecciona-la aquí per visualitzar-la.
-                </p>
-                <button type="button" onclick="document.getElementById('bon-nadal-photo-input').click()" class="px-4 py-2 rounded-xl bg-ochre text-navy font-bold text-xs hover:bg-ochre-light transition-colors" data-i18n="btn_select_file">
-                  Carregar foto oficial ara
-                </button>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-center space-y-4">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-xmasred" data-i18n="nadal_badge">
-                ★ Foto Oficial del Veïnat · Nadal 2026
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
+                1
               </span>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy" data-i18n="nadal_card_title">
-                Bon Nadal 2026 us desitgen els veïns de l'Estació de França
-              </h3>
-              <p class="text-sm text-navy/80 leading-relaxed" data-i18n="nadal_card_p">
-                Veïns, veïnes, infants i famílies del barri reunides al voltant de l'arbre il·luminat per celebrar les festes junts a Mollet del Vallès.
+              <p id="prev-regal-1" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
+                El meu primer desig...
               </p>
-              <div class="pt-1 flex flex-wrap gap-2.5">
-                <a href="https://www.instagram.com/avvestaciondefrancia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light transition-colors">
-                  <span data-i18n="btn_share_ig">Veure a Instagram</span>
-                  <span>↗</span>
-                </a>
-              </div>
+            </div>
+
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
+                2
+              </span>
+              <p id="prev-regal-2" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
+                El meu segon desig...
+              </p>
+            </div>
+
+            <div class="wish-card flex items-start gap-3 rounded-2xl border-2 border-amber-700/30 bg-white/85 p-2.5 shadow-sm">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xs font-bold text-goldLight">
+                3
+              </span>
+              <p id="prev-regal-3" class="wish-text min-h-[1.5rem] flex-1 font-letter text-base font-semibold text-slate-900 sm:text-lg">
+                El meu tercer desig...
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================================================================== -->
-    <!-- 4. IDEES DE CURSOS I CLUBS TEMÀTICS (PROFE / ALUMNA + SUGGERIMENTS)   -->
-    <!-- ===================================================================== -->
-    <section id="cursos" class="relative py-12 sm:py-16 border-b border-cream-border overflow-hidden">
-      <!-- Fons il·lustrat temàtic de cursos, tallers i activitats comunitàries -->
-      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <div class="absolute inset-0 bg-gradient-to-br from-ochre-soft/75 via-cream/90 to-forest-soft/75"></div>
-        <svg viewBox="0 0 1200 700" class="w-full h-full object-cover opacity-[0.14]" preserveAspectRatio="xMidYMid slice">
-          <!-- Llibres / Tallers -->
-          <g transform="translate(80, 90)" fill="none" stroke="#082644" stroke-width="5">
-            <rect x="0" y="20" width="120" height="85" rx="8" />
-            <line x1="60" y1="20" x2="60" y2="105" />
-            <line x1="20" y1="45" x2="48" y2="45" />
-            <line x1="20" y1="65" x2="48" y2="65" />
-            <line x1="72" y1="45" x2="100" y2="45" />
-            <line x1="72" y1="65" x2="100" y2="65" />
-          </g>
-          <!-- Muntanyes / Passejos saludables i sortides -->
-          <g transform="translate(860, 80)" fill="none" stroke="#1E4D3B" stroke-width="5">
-            <polygon points="10,140 90,30 170,140" />
-            <polygon points="110,140 180,50 250,140" />
-            <circle cx="220" cy="30" r="18" />
-          </g>
-          <!-- Copa / Vermut i cates -->
-          <g transform="translate(110, 470)" fill="none" stroke="#B91C1C" stroke-width="5">
-            <path d="M20,10 L80,10 L70,65 Q50,85 30,65 Z" />
-            <line x1="50" y1="76" x2="50" y2="125" />
-            <line x1="28" y1="125" x2="72" y2="125" />
-          </g>
-          <!-- Brúixola / Cap de setmana -->
-          <g transform="translate(920, 450)" fill="none" stroke="#8F7338" stroke-width="5">
-            <circle cx="70" cy="70" r="58" />
-            <polygon points="70,28 84,70 70,112 56,70" />
-          </g>
-        </svg>
-      </div>
-
-      <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-8">
-          <span class="text-xs font-bold uppercase tracking-widest text-ochre-dark" data-i18n="cursos_kicker">Bústia de Propostes i Clubs</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="cursos_heading">Proposa Idees de Cursos i Activitats</h2>
-          <p class="text-sm text-navy/80 mt-1.5" data-i18n="cursos_sub">
-            Indica si participaries com a profe o alumna/e, proposa una temàtica i deixa els teus suggeriments.
+        <!-- PEU DE CARTA REORGANITZAT: MISSATGE + LOGO/NOM ASSOCIACIÓ A L'ESQUERRA + SIGNATURA A LA DRETA -->
+        <footer class="relative z-10 border-t-2 border-amber-700/25 pt-2.5 font-letter text-sm leading-snug text-slate-800 sm:text-base">
+          <p class="italic text-slate-800">
+            Us deixarem beguda i menjar per als camells. Moltes gràcies per portar la màgia d'Orient!<br>
+            La pots entregar directament al Patge Reial el divendres 18 de desembre a les 18.00 h a la plaça Francesc Macià, 70 de Mollet del Vallès.
           </p>
-        </div>
 
-        <form id="idea-curso-form" onsubmit="handleIdeaCursoSubmit(event)" class="bg-white/95 backdrop-blur-xs rounded-3xl border border-cream-border shadow-card p-6 sm:p-8 space-y-5">
-          <!-- Rol: Profe o Alumna -->
-          <div>
-            <label class="block text-xs font-bold text-navy mb-2" data-i18n="lbl_rol_curso">Com t'agradaria participar? *</label>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="cursor-pointer">
-                <input type="radio" name="rol_curso" value="Alumna / Alumne" checked class="peer sr-only" />
-                <div class="p-3.5 rounded-2xl border-2 border-cream-border peer-checked:border-navy peer-checked:bg-navy-50 text-center transition-all">
-                  <div class="font-serif font-bold text-sm sm:text-base text-navy" data-i18n="rol_alumna">🎓 Alumna / Alumne</div>
-                  <div class="text-[11px] text-navy/70 mt-0.5" data-i18n="rol_alumna_desc">Vull assistir i aprendre</div>
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="rol_curso" value="Profe / Monitor/a" class="peer sr-only" />
-                <div class="p-3.5 rounded-2xl border-2 border-cream-border peer-checked:border-forest peer-checked:bg-forest-soft text-center transition-all">
-                  <div class="font-serif font-bold text-sm sm:text-base text-navy" data-i18n="rol_profe">🧑‍🏫 Profe / Monitor/a</div>
-                  <div class="text-[11px] text-navy/70 mt-0.5" data-i18n="rol_profe_desc">Puc impartir o guiar</div>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Suggeriments de clubs temàtics oberts (clics ràpids + camp editable) -->
-          <div class="p-4 rounded-2xl bg-cream border border-cream-border space-y-2.5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-navy" data-i18n="clubs_title">
-              Suggeriments d'idea (fes clic per seleccionar):
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="selectClubSuggestion('CLUBS TEMÀTICS oberts')" class="text-left px-3 py-1.5 rounded-xl bg-white border border-cream-border hover:border-navy hover:text-navy text-xs font-semibold text-navy transition-colors">
-                🧩 <span data-i18n="club_0">CLUBS TEMÀTICS oberts</span>
-              </button>
-              <button type="button" onclick="selectClubSuggestion('ACTIVITATS PUNTUALS (tastos de vi, vermuts, cluedos, Risoteràpia)')" class="text-left px-3 py-1.5 rounded-xl bg-white border border-cream-border hover:border-xmasred hover:text-xmasred text-xs font-semibold text-navy transition-colors">
-                🍷 <span data-i18n="club_1">ACTIVITATS PUNTUALS (tastos de vi, vermuts, cluedos, Risoteràpia)</span>
-              </button>
-              <button type="button" onclick="selectClubSuggestion('PASSEJADES SALUDABLES')" class="text-left px-3 py-1.5 rounded-xl bg-white border border-cream-border hover:border-forest hover:text-forest text-xs font-semibold text-navy transition-colors">
-                🚶 <span data-i18n="club_2">PASSEJADES SALUDABLES</span>
-              </button>
-              <button type="button" onclick="selectClubSuggestion('SORTIDES DE CAP DE SETMANA')" class="text-left px-3 py-1.5 rounded-xl bg-white border border-cream-border hover:border-ochre-dark hover:text-ochre-dark text-xs font-semibold text-navy transition-colors">
-                🎒 <span data-i18n="club_3">SORTIDES DE CAP DE SETMANA</span>
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label for="idea-titol" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_titol">Idea de curs, taller o club *</label>
-            <input type="text" id="idea-titol" required placeholder="Ex: Tastos de vi, Passejades saludables, Sortides de cap de setmana..." class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="idea-nom" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_nom">El teu nom (opcional)</label>
-              <input type="text" id="idea-nom" placeholder="Nom" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
-            </div>
-            <div>
-              <label for="idea-contacte" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_contacte">Contacte (opcional)</label>
-              <input type="text" id="idea-contacte" placeholder="Telèfon o correu" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
-            </div>
-          </div>
-
-          <div>
-            <label for="idea-comentari" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_comentari">Suggeriment de dia, horari o comentaris</label>
-            <textarea id="idea-comentari" rows="3" placeholder="Ex: Dijous tarda, dissabtes al matí, o detalls de l'activitat..." class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy"></textarea>
-          </div>
-
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSffaDxIBE-beedancGMqfU6t9UpuDXHdOwWnuIdFxmHG9NGNQ/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy/75 hover:text-navy underline">
-              <span data-i18n="link_gform_cursos">Obrir formulari extern ↗</span>
-            </a>
-            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
-              <span data-i18n="btn_send_idea">Enviar proposta</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 5. FORMULARI DE SOCIS SIMPLIFICAT (NOMÉS LES 3 CATEGORIES)           -->
-    <!-- ===================================================================== -->
-    <section id="socis" class="py-12 sm:py-16 border-b border-cream-border bg-white/80">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-8">
-          <span class="text-xs font-bold uppercase tracking-widest text-navy" data-i18n="socis_kicker">Participa amb l'Associació</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="socis_heading">Modalitats de Soci / Col·laboració</h2>
-          <p class="text-sm text-navy/75 mt-1.5" data-i18n="socis_sub">
-            Tria directament una de les categories del formulari: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).
-          </p>
-        </div>
-
-        <form id="simple-soci-form" onsubmit="handleSimpleSociSubmit(event)" class="bg-cream rounded-3xl border border-cream-border shadow-card p-6 sm:p-8 space-y-5">
-          <div class="space-y-3">
-            <!-- Opció 1: Simpatitzant 0 € -->
-            <label class="block cursor-pointer">
-              <input type="radio" name="categoria_soci" value="Simpatitzant — 0 €" checked onchange="toggleMecenesAmount()" class="peer sr-only" />
-              <div class="p-4 rounded-2xl bg-white border-2 border-cream-border peer-checked:border-navy peer-checked:bg-navy-50 transition-all flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-serif font-bold text-base text-navy" data-i18n="cat_simp_title">Simpatitzant</div>
-                  <div class="text-xs text-navy/70" data-i18n="cat_simp_desc">Suport i seguiment de les activitats del barri</div>
-                </div>
-                <span class="px-3.5 py-1.5 rounded-xl bg-cream font-bold text-sm text-navy shrink-0">0 €</span>
-              </div>
-            </label>
-
-            <!-- Opció 2: Soci/a 10 € -->
-            <label class="block cursor-pointer">
-              <input type="radio" name="categoria_soci" value="Soci/a — 10 €" onchange="toggleMecenesAmount()" class="peer sr-only" />
-              <div class="p-4 rounded-2xl bg-white border-2 border-cream-border peer-checked:border-forest peer-checked:bg-forest-soft transition-all flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-serif font-bold text-base text-navy" data-i18n="cat_soci_title">Soci/a</div>
-                  <div class="text-xs text-navy/70" data-i18n="cat_soci_desc">Quota de soci/a de l'associació</div>
-                </div>
-                <span class="px-3.5 py-1.5 rounded-xl bg-forest text-white font-bold text-sm shrink-0">10 €</span>
-              </div>
-            </label>
-
-            <!-- Opció 3: Mecenes - Donació extra -->
-            <label class="block cursor-pointer">
-              <input type="radio" name="categoria_soci" value="Mecenes — Donació extra" onchange="toggleMecenesAmount()" class="peer sr-only" />
-              <div class="p-4 rounded-2xl bg-white border-2 border-cream-border peer-checked:border-ochre peer-checked:bg-ochre-soft transition-all flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-serif font-bold text-base text-navy" data-i18n="cat_mec_title">Mecenes</div>
-                  <div class="text-xs text-navy/70" data-i18n="cat_mec_desc">Aportació amb donació extra per al barri</div>
-                </div>
-                <span class="px-3.5 py-1.5 rounded-xl bg-ochre text-white font-bold text-sm shrink-0" data-i18n="cat_mec_badge">Donació extra</span>
-              </div>
-            </label>
-          </div>
-
-          <!-- Import extra opcional només quan es marca Mecenes -->
-          <div id="mecenes-extra-box" class="hidden p-4 rounded-2xl bg-ochre-soft/70 border border-ochre/40">
-            <label for="mecenes-import" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_mecenes_import">
-              Import de la donació extra (€)
-            </label>
-            <input type="number" id="mecenes-import" min="1" step="1" placeholder="Ex: 25" class="w-full sm:w-48 px-3.5 py-2 rounded-xl bg-white border border-cream-border text-sm font-semibold text-navy focus:outline-none focus:border-navy" />
-          </div>
-
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLMtg06SoBOJVF0woW6y1lvkEFDyGkmKKr2sv_XDGs0wM77w/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy/75 hover:text-navy underline">
-              <span data-i18n="link_gform_socis">Obrir formulari extern ↗</span>
-            </a>
-            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
-              <span data-i18n="btn_send_soci">Confirmar selecció</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 6. ESPAI DE RECORD DEL PESSEBRE DE GOMA EVA (AL FINAL DE LA PÀGINA)   -->
-    <!-- ===================================================================== -->
-    <section id="pessebre-record" class="py-12 sm:py-16 bg-ochre-soft/55">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl border border-ochre/45 shadow-card p-6 sm:p-8">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-3 max-w-2xl">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-ochre-soft border border-ochre/40 text-ochre-dark text-xs font-bold uppercase tracking-wider" data-i18n="belen_badge_mem">
-                  Espai de Record
-                </span>
-                <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-navy/80 text-xs font-semibold" data-i18n="belen_badge_no">
-                  Enguany no hi ha pessebre
-                </span>
+          <div class="footer-sign-row mt-3 flex flex-col items-center justify-between gap-3 rounded-2xl border border-amber-700/20 bg-white/55 px-3.5 py-2.5 sm:flex-row sm:items-center">
+            <!-- Bloc esquerre: Logotip + Nom de l'Associació (sense "Can Mulà") -->
+            <div class="flex items-center gap-3">
+              <div class="footer-logo-box h-16 w-16 shrink-0 text-burgundy">
+                <svg viewBox="0 0 300 295" class="h-full w-full" fill="currentColor" aria-label="Segell Associació de Veïns Estació de França">
+                  <defs>
+                    <path id="carta-seal-arc" d="M 38,162 A 112,112 0 1,1 262,162" />
+                  </defs>
+                  <path d="M 24,174 A 128,128 0 1,1 276,174" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                  <text font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="bold" letter-spacing="1.6" fill="currentColor">
+                    <textPath href="#carta-seal-arc" startOffset="50%" text-anchor="middle">ASSOCIACIÓ DE VEÏNS</textPath>
+                  </text>
+                  <g transform="translate(86, 86) scale(0.85)">
+                    <circle cx="52" cy="14" r="11" />
+                    <circle cx="67" cy="11" r="14" />
+                    <circle cx="83" cy="13" r="9" />
+                    <path d="M 40,28 L 58,28 L 54,48 L 44,48 Z" />
+                    <path d="M 42,46 L 94,46 L 94,76 L 34,76 L 34,54 Z" />
+                    <path d="M 34,51 A 11,13 0 0,0 34,74 Z" />
+                    <path d="M 66,46 A 10,9 0 0,1 84,46 Z" />
+                    <rect x="94" y="34" width="34" height="42" />
+                    <rect x="90" y="30" width="42" height="5" rx="2" />
+                    <rect x="102" y="42" width="18" height="16" fill="#fcf7e8" />
+                    <rect x="28" y="76" width="106" height="6" />
+                    <polygon points="32,82 14,104 32,104" />
+                    <line x1="25" y1="88" x2="25" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                    <line x1="20" y1="94" x2="20" y2="104" stroke="#fcf7e8" stroke-width="2.5" />
+                    <circle cx="52" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                    <circle cx="52" cy="94" r="4.5" />
+                    <circle cx="96" cy="94" r="14" fill="none" stroke="currentColor" stroke-width="5" />
+                    <circle cx="96" cy="94" r="4.5" />
+                    <rect x="49" y="91.5" width="50" height="5" rx="2.5" />
+                    <rect x="128" y="88" width="10" height="4" />
+                    <rect x="136" y="84" width="4" height="12" />
+                  </g>
+                  <text x="150" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="currentColor">ESTACIÓ DE FRANÇA</text>
+                  <line x1="46" y1="242" x2="254" y2="242" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 150,266 C 142,262 135,264 132,268 C 138,270 145,269 150,266 Z" />
+                  <path d="M 150,266 C 158,262 165,264 168,268 C 162,270 155,269 150,266 Z" />
+                  <path d="M 150,265 C 146,257 141,254 137,254 C 139,259 144,263 150,265 Z" />
+                  <path d="M 150,265 C 154,257 159,254 163,254 C 161,259 156,263 150,265 Z" />
+                </svg>
               </div>
 
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy" data-i18n="belen_title">
-                Record del Pessebre de Goma EVA
-              </h2>
+              <div class="font-sans text-[10.5px] leading-tight text-royalNight">
+                <p class="font-extrabold uppercase tracking-wider text-burgundy">Associació de Veïns</p>
+                <p class="font-bold text-slate-900">Estació de França de Mollet</p>
+                <p class="text-[9.5px] font-medium text-amber-900/90">Segell Oficial Reis d'Orient</p>
+              </div>
+            </div>
 
-              <p class="text-sm sm:text-base text-navy/80 leading-relaxed" data-i18n="belen_p1">
-                <strong>Aquest any no hi ha pessebre</strong> muntat al barri, però volem conservar aquí el <strong>record</strong> de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.
+            <!-- Bloc dret: Signatura de l'infant -->
+            <div class="border-t border-amber-700/20 pt-2 text-center sm:border-t-0 sm:pt-0 sm:text-right">
+              <p class="font-display text-[9.5px] font-bold uppercase tracking-wider text-amber-900/90">
+                Signatura amb il·lusió
               </p>
-              <p class="text-sm text-navy/75 leading-relaxed" data-i18n="belen_p2">
-                Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.
+              <p id="prev-firma" class="mt-0.5 font-letter text-xl font-bold text-burgundy sm:text-2xl">
+                El teu nom
               </p>
             </div>
-
-            <div class="shrink-0">
-              <a href="https://www.youtube.com/watch?v=8y9rfZOpE9c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-xmasred text-white font-semibold text-sm hover:bg-xmasred-dark shadow-card transition-all">
-                <span>▶</span>
-                <span data-i18n="belen_btn_video">Veure vídeo del Pessebre a YouTube</span>
-                <span>↗</span>
-              </a>
-            </div>
           </div>
-        </div>
+        </footer>
+
+      </article>
+
+      <!-- Segon botó vermell d'impressió sota la vista prèvia per comoditat al mòbil -->
+      <div class="no-print mx-auto mt-5 max-w-[560px]">
+        <button
+          type="button"
+          id="btn-imprimir-bottom"
+          class="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-gold/70 bg-gradient-to-r from-burgundy via-rose-800 to-burgundyDark px-6 py-4 text-base font-extrabold text-white shadow-xl shadow-rose-950/60 transition hover:brightness-110 active:scale-[0.99]"
+        >
+          <svg class="h-6 w-6 shrink-0 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span>PDF de record i Enviar als Reis Mags</span>
+        </button>
       </div>
     </section>
 
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- PEU DE PÀGINA (SENSE NIF EN CAP LLOC)                                  -->
-  <!-- ===================================================================== -->
-  <footer class="bg-navy text-white py-10 border-t-4 border-xmasred">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
-          <svg viewBox="0 0 120 105" class="w-full h-full fill-navy" aria-hidden="true">
-            <circle cx="48" cy="24" r="6.5" />
-            <circle cx="57" cy="17" r="9.5" />
-            <circle cx="71" cy="14" r="12.5" />
-            <polygon points="39,31 55,31 52,47 42,47" />
-            <path d="M63,47 A8,8 0 0,1 79,47 Z" />
-            <rect x="36" y="47" width="48" height="24" rx="1" />
-            <path d="M34,48 C24,48 24,70 34,70 Z" />
-            <path d="M82,34 L106,34 C108,34 108,38 105,39 L103,41 L103,71 L82,71 Z" />
-            <rect x="88" y="40" width="10" height="13" rx="1" fill="#FFFFFF" />
-            <polygon points="35,73 35,88 18,88 28,73" />
-            <circle cx="53" cy="80" r="12" />
-            <circle cx="87" cy="80" r="12" />
-            <circle cx="53" cy="80" r="5" fill="#FFFFFF" />
-            <circle cx="87" cy="80" r="5" fill="#FFFFFF" />
-            <rect x="51" y="78" width="38" height="4" rx="2" fill="#082644" />
-          </svg>
-        </div>
-        <div>
-          <div class="font-serif font-bold text-sm sm:text-base">Associació de Veïns Estació de França - Can Mulà</div>
-          <div class="text-xs text-ochre-light">Mollet del Vallès · Francesc Macià, 70</div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-        <a href="https://www.instagram.com/avvestaciondefrancia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-xmasred font-semibold transition-colors">
-          <span>Instagram @avvestaciondefrancia</span>
-          <span>↗</span>
-        </a>
-        <span class="text-white/60">© <span id="footer-year">2026</span></span>
-      </div>
-    </div>
+  <footer class="no-print mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-xs text-slate-400">
+    Carta dels Reis d'Orient · AVV Estació de França · Aplicació gratuïta
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL POLIVALENT (VÍDEO RECORD PESSEBRE I CONFIRMACIONS)               -->
-  <!-- ===================================================================== -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-cream-border overflow-hidden">
-      <div class="px-5 py-4 bg-cream border-b border-cream-border flex items-center justify-between">
-        <h3 id="modal-title" class="font-serif font-bold text-lg text-navy"></h3>
-        <button type="button" onclick="closeInfoModal()" class="p-1.5 rounded-lg text-navy/70 hover:text-navy" aria-label="Tancar">✕</button>
-      </div>
-      <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto text-sm text-navy/85 leading-relaxed"></div>
-      <div class="px-5 py-3 bg-cream border-t border-cream-border flex justify-end gap-2">
-        <a id="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light">
-          Obrir enllaç ↗
-        </a>
-        <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded-xl bg-white border border-cream-border text-navy text-xs font-semibold hover:bg-cream-dark" data-i18n="btn_close">
-          Tancar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-navy text-white text-xs sm:text-sm font-medium shadow-xl border border-ochre">
-    <span class="w-2 h-2 rounded-full bg-ochre-light"></span>
-    <span id="toast-label"></span>
-  </div>
-
+  <!-- Lògica de l'aplicació en català -->
   <script>
-    const LINKS = {
-      instagram: "https://www.instagram.com/avvestaciondefrancia/",
-      belenVideo: "https://www.youtube.com/watch?v=8y9rfZOpE9c",
-      formSocis: "https://docs.google.com/forms/d/e/1FAIpQLSfLMtg06SoBOJVF0woW6y1lvkEFDyGkmKKr2sv_XDGs0wM77w/viewform",
-      formCursos: "https://docs.google.com/forms/d/e/1FAIpQLSffaDxIBE-beedancGMqfU6t9UpuDXHdOwWnuIdFxmHG9NGNQ/viewform"
-    };
+    (function () {
+      'use strict';
 
-    const DEFAULT_AGENDA = [
-      {
-        id: 1,
-        date: "2026-12-18",
-        time: "18:00 h",
-        title: {
-          ca: "Patge Reial · Porta la teva carta i xocolata calenta",
-          es: "Paje Real · Trae tu carta y chocolate caliente"
-        },
-        place: {
-          ca: "Francesc Macià, 70 · Música, bústia reial i xocolata per a tothom!",
-          es: "Francesc Macià, 70 · ¡Música, buzón real y chocolate para todos!"
-        },
-        featured: true
-      }
-    ];
+      let reiSeleccionat = 'Melcior';
+      let comportamentSeleccionat = 'Molt bé';
 
-    const I18N = {
-      ca: {
-        nav_agenda: "Agenda d'Actes",
-        nav_nadal: "Bon Nadal 2026",
-        nav_belen: "Record Pessebre",
-        nav_cursos: "Idees de Cursos",
-        nav_socis: "Socis",
-        hero_barri: "Estació de França - Can Mulà · Mollet del Vallès",
-        hero_title: "Fem barri, compartim el Nadal",
-        hero_desc: "Espai veïnal de l'Estació de França i Can Mulà. Vine a portar la carta al Patge Reial, felicita les festes amb el veïnat, proposa cursos i fes-te soci.",
-        btn_go_patge: "Patge Reial · 18/12 (18:00 h)",
-        btn_go_socis: "Fer-me Soci / Simpatitzant",
-        poster_top: "Proper Acte Destacat",
-        poster_q1: "T'HAS PORTAT BÉ?",
-        poster_q2: "PORTAT BÉ?",
-        poster_sub: "PORTA LA TEVA CARTA AL PATGE REIAL I PREN UNA XOCOLATA CALENTA!",
-        poster_date: "DIVENDRES 18 DE DESEMBRE · 18.00 H",
-        poster_extras: "MÚSICA, BÚSTIA REIAL I XOCOLATA PER A TOTHOM!",
-        agenda_kicker: "Calendari del Barri",
-        agenda_heading: "Agenda d'Actes",
-        agenda_sub: "Proper acte destacat: Patge Reial el divendres 18 de desembre a les 18:00 h a Francesc Macià, 70.",
-        btn_add_event: "Afegir acte",
-        add_event_title: "Afegir un nou acte a l'agenda",
-        lbl_ev_date: "Data *",
-        lbl_ev_time: "Hora *",
-        lbl_ev_title: "Acte *",
-        lbl_ev_place: "Lloc *",
-        btn_reset_events: "Restaurar agenda",
-        btn_save_event: "Guardar acte",
-        nadal_kicker: "Felicitació Oficial del Veïnat",
-        nadal_heading: "Bon Nadal 2026 · Estació de França i Can Mulà",
-        btn_upload_photo: "Seleccionar foto oficial (JPG)",
-        nadal_fallback_hint: "Puja la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositori de GitHub o selecciona-la aquí per visualitzar-la.",
-        btn_select_file: "Carregar foto oficial ara",
-        nadal_badge: "★ Foto Oficial del Veïnat · Nadal 2026",
-        nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
-        nadal_card_p: "Veïns, veïnes, infants i famílies del barri reunides al voltant de l'arbre il·luminat per celebrar les festes junts a Mollet del Vallès.",
-        btn_share_ig: "Veure a Instagram",
-        belen_badge_mem: "Espai de Record",
-        belen_badge_no: "Enguany no hi ha pessebre",
-        belen_title: "Record del Pessebre de Goma EVA",
-        belen_p1: "Aquest any no hi ha pessebre muntat al barri, però volem conservar aquí el record de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.",
-        belen_p2: "Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.",
-        belen_btn_video: "Veure vídeo del Pessebre a YouTube",
-        cursos_kicker: "Bústia de Propostes i Clubs",
-        cursos_heading: "Proposa Idees de Cursos i Activitats",
-        cursos_sub: "Indica si participaries com a profe o alumna/e, proposa una temàtica i deixa els teus suggeriments.",
-        lbl_rol_curso: "Com t'agradaria participar? *",
-        rol_alumna: "🎓 Alumna / Alumne",
-        rol_alumna_desc: "Vull assistir i aprendre",
-        rol_profe: "🧑‍🏫 Profe / Monitor/a",
-        rol_profe_desc: "Puc impartir o guiar",
-        clubs_title: "Suggeriments d'idea (fes clic per seleccionar):",
-        club_0: "CLUBS TEMÀTICS oberts",
-        club_1: "ACTIVITATS PUNTUALS (tastos de vi, vermuts, cluedos, Risoteràpia)",
-        club_2: "PASSEJADES SALUDABLES",
-        club_3: "SORTIDES DE CAP DE SETMANA",
-        lbl_idea_titol: "Idea de curs, taller o club *",
-        lbl_idea_nom: "El teu nom (opcional)",
-        lbl_idea_contacte: "Contacte (opcional)",
-        lbl_idea_comentari: "Suggeriment de dia, horari o comentaris",
-        link_gform_cursos: "Obrir formulari extern ↗",
-        btn_send_idea: "Enviar proposta",
-        socis_kicker: "Participa amb l'Associació",
-        socis_heading: "Modalitats de Soci / Col·laboració",
-        socis_sub: "Tria directament una de les categories del formulari: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
-        cat_simp_title: "Simpatitzant",
-        cat_simp_desc: "Suport i seguiment de les activitats del barri",
-        cat_soci_title: "Soci/a",
-        cat_soci_desc: "Quota de soci/a de l'associació",
-        cat_mec_title: "Mecenes",
-        cat_mec_desc: "Aportació amb donació extra per al barri",
-        cat_mec_badge: "Donació extra",
-        lbl_mecenes_import: "Import de la donació extra (€)",
-        link_gform_socis: "Obrir formulari extern ↗",
-        btn_send_soci: "Confirmar selecció",
-        btn_close: "Tancar",
-        toast_event_ok: "Acte afegit a l'agenda",
-        toast_photo_ok: "Foto oficial carregada",
-        toast_idea_ok: "Proposta registrada",
-        toast_soci_ok: "Categoria registrada"
-      },
-      es: {
-        nav_agenda: "Agenda de Actos",
-        nav_nadal: "Bon Nadal 2026",
-        nav_belen: "Recuerdo Belén",
-        nav_cursos: "Ideas de Cursos",
-        nav_socis: "Socios",
-        hero_barri: "Estació de França - Can Mulà · Mollet del Vallès",
-        hero_title: "Hacemos barrio, compartimos la Navidad",
-        hero_desc: "Espacio vecinal de la Estació de França y Can Mulà. Ven a traer tu carta al Paje Real, felicita las fiestas con el vecindario, propón cursos y hazte socio.",
-        btn_go_patge: "Paje Real · 18/12 (18:00 h)",
-        btn_go_socis: "Hacerme Socio / Simpatizante",
-        poster_top: "Próximo Acto Destacado",
-        poster_q1: "¿TE HAS PORTADO BIEN?",
-        poster_q2: "PORTADO BIEN?",
-        poster_sub: "¡TRAE TU CARTA AL PAJE REAL Y TOMA UN CHOCOLATE CALIENTE!",
-        poster_date: "VIERNES 18 DE DICIEMBRE · 18.00 H",
-        poster_extras: "¡MÚSICA, BUZÓN REAL Y CHOCOLATE PARA TODOS!",
-        agenda_kicker: "Calendario del Barrio",
-        agenda_heading: "Agenda de Actos",
-        agenda_sub: "Próximo acto destacado: Paje Real el viernes 18 de diciembre a las 18:00 h en Francesc Macià, 70.",
-        btn_add_event: "Añadir acto",
-        add_event_title: "Añadir un nuevo acto a la agenda",
-        lbl_ev_date: "Fecha *",
-        lbl_ev_time: "Hora *",
-        lbl_ev_title: "Acto *",
-        lbl_ev_place: "Lugar *",
-        btn_reset_events: "Restaurar agenda",
-        btn_save_event: "Guardar acto",
-        nadal_kicker: "Felicitación Oficial del Vecindario",
-        nadal_heading: "Bon Nadal 2026 · Estació de França y Can Mulà",
-        btn_upload_photo: "Seleccionar foto oficial (JPG)",
-        nadal_fallback_hint: "Sube la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositorio de GitHub o selecciónala aquí para visualizarla.",
-        btn_select_file: "Cargar foto oficial ahora",
-        nadal_badge: "★ Foto Oficial del Vecindario · Navidad 2026",
-        nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
-        nadal_card_p: "Vecinos, vecinas, niños y familias del barrio reunidos alrededor del árbol iluminado para celebrar las fiestas juntos en Mollet del Vallès.",
-        btn_share_ig: "Ver en Instagram",
-        belen_badge_mem: "Espacio de Recuerdo",
-        belen_badge_no: "Este año no hay belén",
-        belen_title: "Recuerdo del Belén de Goma EVA",
-        belen_p1: "Este año no hay belén montado en el barrio, pero queremos conservar aquí el recuerdo del querido Belén de Goma EVA hecho a mano en ediciones anteriores por los vecinos y vecinas.",
-        belen_p2: "Puedes volver a ver el vídeo de recuerdo de aquel trabajo artesanal colectivo directamente en YouTube.",
-        belen_btn_video: "Ver vídeo del Belén en YouTube",
-        cursos_kicker: "Buzón de Propuestas y Clubs",
-        cursos_heading: "Propón Ideas de Cursos y Actividades",
-        cursos_sub: "Indica si participarías como profe o alumna/o, propón una temática y deja tus sugerencias.",
-        lbl_rol_curso: "¿Cómo te gustaría participar? *",
-        rol_alumna: "🎓 Alumna / Alumno",
-        rol_alumna_desc: "Quiero asistir y aprender",
-        rol_profe: "🧑‍🏫 Profe / Monitor/a",
-        rol_profe_desc: "Puedo impartir o guiar",
-        clubs_title: "Sugerencias de idea (haz clic para seleccionar):",
-        club_0: "CLUBS TEMÁTICOS abiertos",
-        club_1: "ACTIVIDADES PUNTUALES (catas vino, vermuts, cluedos, Risoterapia)",
-        club_2: "PASEOS SALUDABLES",
-        club_3: "SALIDAS DE FIN DE SEMANA",
-        lbl_idea_titol: "Idea de curso, taller o club *",
-        lbl_idea_nom: "Tu nombre (opcional)",
-        lbl_idea_contacte: "Contacto (opcional)",
-        lbl_idea_comentari: "Sugerencia de día, horario o comentarios",
-        link_gform_cursos: "Abrir formulario externo ↗",
-        btn_send_idea: "Enviar propuesta",
-        socis_kicker: "Participa con la Asociación",
-        socis_heading: "Modalidades de Socio / Colaboración",
-        socis_sub: "Elige directamente una de las categorías del formulario: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
-        cat_simp_title: "Simpatitzant",
-        cat_simp_desc: "Apoyo y seguimiento de las actividades del barrio",
-        cat_soci_title: "Soci/a",
-        cat_soci_desc: "Cuota de socio/a de la asociación",
-        cat_mec_title: "Mecenes",
-        cat_mec_desc: "Aportación con donación extra para el barrio",
-        cat_mec_badge: "Donación extra",
-        lbl_mecenes_import: "Importe de la donación extra (€)",
-        link_gform_socis: "Abrir formulario externo ↗",
-        btn_send_soci: "Confirmar selección",
-        btn_close: "Cerrar",
-        toast_event_ok: "Acto añadido a la agenda",
-        toast_photo_ok: "Foto oficial cargada",
-        toast_idea_ok: "Propuesta registrada",
-        toast_soci_ok: "Categoría registrada"
-      }
-    };
+      const reiButtons = document.querySelectorAll('.rei-card');
+      const compButtons = document.querySelectorAll('.comp-card');
 
-    let lang = 'ca';
-    let agendaItems = [];
+      const nomInput = document.getElementById('nom');
+      const edatInput = document.getElementById('edat');
+      const regal1Input = document.getElementById('regal-1');
+      const regal2Input = document.getElementById('regal-2');
+      const regal3Input = document.getElementById('regal-3');
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('footer-year').textContent = new Date().getFullYear();
-      loadState();
-      renderAgenda();
-      loadSavedBonNadalPhoto();
+      const fotoInput = document.getElementById('foto-input');
+      const btnQuitarFoto = document.getElementById('btn-quitar-foto');
+      const btnCentrarFoto = document.getElementById('btn-centrar-foto');
 
-      const btn = document.getElementById('mobile-menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      if (btn && menu) {
-        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
-      }
+      const fotoZoomInput = document.getElementById('foto-zoom');
+      const fotoPosXInput = document.getElementById('foto-pos-x');
+      const fotoPosYInput = document.getElementById('foto-pos-y');
 
-      const infoModal = document.getElementById('info-modal');
-      if (infoModal) {
-        infoModal.addEventListener('click', e => {
-          if (e.target.id === 'info-modal') closeInfoModal();
-        });
-      }
-    });
+      const fotoZoomVal = document.getElementById('foto-zoom-val');
+      const fotoXVal = document.getElementById('foto-x-val');
+      const fotoYVal = document.getElementById('foto-y-val');
 
-    function loadState() {
-      try {
-        const savedAgenda = localStorage.getItem('avv_agenda_mollet_v1');
-        agendaItems = savedAgenda ? JSON.parse(savedAgenda) : [...DEFAULT_AGENDA];
-      } catch (e) {
-        agendaItems = [...DEFAULT_AGENDA];
-      }
-    }
+      const miniFotoImg = document.getElementById('mini-foto-img');
+      const miniFotoPlaceholder = document.getElementById('mini-foto-placeholder');
 
-    function setLanguage(newLang) {
-      lang = newLang;
-      document.documentElement.lang = newLang;
+      const prevTitolRei = document.getElementById('prev-titol-rei');
+      const prevNom = document.getElementById('prev-nom');
+      const prevEdatText = document.getElementById('prev-edat-text');
+      const prevComportament = document.getElementById('prev-comportament');
+      const prevRegal1 = document.getElementById('prev-regal-1');
+      const prevRegal2 = document.getElementById('prev-regal-2');
+      const prevRegal3 = document.getElementById('prev-regal-3');
+      const prevFirma = document.getElementById('prev-firma');
 
-      const bCa = document.getElementById('btn-lang-ca');
-      const bEs = document.getElementById('btn-lang-es');
-      if (newLang === 'ca') {
-        bCa.className = "px-2.5 py-1.5 rounded-lg bg-navy text-white transition-all";
-        bEs.className = "px-2.5 py-1.5 rounded-lg text-navy/70 hover:text-navy transition-all";
-      } else {
-        bEs.className = "px-2.5 py-1.5 rounded-lg bg-navy text-white transition-all";
-        bCa.className = "px-2.5 py-1.5 rounded-lg text-navy/70 hover:text-navy transition-all";
-      }
+      const prevFotoImg = document.getElementById('prev-foto-img');
+      const prevFotoVacio = document.getElementById('prev-foto-vacio');
 
-      const dict = I18N[newLang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
+      const btnReiniciar = document.getElementById('btn-reiniciar');
+      const btnImprimir = document.getElementById('btn-imprimir');
+      const btnImprimirBottom = document.getElementById('btn-imprimir-bottom');
 
-      renderAgenda();
-    }
+      const banner = document.getElementById('status-banner');
+      const bannerBox = document.getElementById('status-banner-box');
+      const bannerText = document.getElementById('status-banner-text');
+      const closeBanner = document.getElementById('close-banner');
 
-    // Foto oficial Bon Nadal 2026
-    function loadSavedBonNadalPhoto() {
-      try {
-        const saved = localStorage.getItem('avv_bon_nadal_official_photo');
-        if (saved) {
-          const img = document.getElementById('bon-nadal-official-img');
-          const fb = document.getElementById('bon-nadal-fallback');
-          img.src = saved;
-          img.classList.remove('hidden');
-          fb.classList.add('hidden');
-          fb.classList.remove('flex');
+      function mostrarAvis(missatge, tipus = 'info') {
+        banner.classList.remove('hidden');
+        bannerText.textContent = missatge;
+
+        bannerBox.className = 'flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium shadow-lg';
+        if (tipus === 'error') {
+          bannerBox.classList.add('border-rose-400/60', 'bg-rose-950/95', 'text-rose-100');
+        } else if (tipus === 'success') {
+          bannerBox.classList.add('border-emerald-400/60', 'bg-emerald-950/95', 'text-emerald-100');
+        } else {
+          bannerBox.classList.add('border-gold/60', 'bg-royalDeep/95', 'text-goldLight');
         }
-      } catch (e) {}
-    }
-
-    function handleBonNadalImgError() {
-      const img = document.getElementById('bon-nadal-official-img');
-      const fb = document.getElementById('bon-nadal-fallback');
-      if (img) img.classList.add('hidden');
-      if (fb) {
-        fb.classList.remove('hidden');
-        fb.classList.add('flex');
       }
-    }
 
-    function handleBonNadalPhotoUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const dataUrl = evt.target.result;
-        const img = document.getElementById('bon-nadal-official-img');
-        const fb = document.getElementById('bon-nadal-fallback');
-        img.src = dataUrl;
-        img.classList.remove('hidden');
-        fb.classList.add('hidden');
-        fb.classList.remove('flex');
-        try {
-          localStorage.setItem('avv_bon_nadal_official_photo', dataUrl);
-        } catch (err) {}
-        e.target.value = '';
-        showToast(I18N[lang].toast_photo_ok);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // Agenda
-    function formatDateBox(dateStr) {
-      const parts = dateStr.split('-');
-      if (parts.length !== 3) return { day: '18', month: 'DES' };
-      const caMonths = ['GEN', 'FEB', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OCT', 'NOV', 'DES'];
-      const esMonths = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-      const idx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
-      return { day: parts[2], month: lang === 'ca' ? caMonths[idx] : esMonths[idx] };
-    }
-
-    function renderAgenda() {
-      const box = document.getElementById('events-list');
-      if (!box) return;
-      const sorted = [...agendaItems].sort((a, b) => a.date.localeCompare(b.date));
-
-      box.innerHTML = sorted.map((ev, i) => {
-        const d = formatDateBox(ev.date);
-        const title = typeof ev.title === 'object' ? ev.title[lang] : ev.title;
-        const place = typeof ev.place === 'object' ? ev.place[lang] : ev.place;
-        const badgeBg = i === 0 ? 'bg-xmasred' : 'bg-navy';
-
-        return `
-          <article class="bg-cream rounded-2xl border ${i === 0 ? 'border-xmasred/40' : 'border-cream-border'} shadow-card p-5 flex items-start gap-4">
-            <div class="w-14 h-15 px-2 py-1.5 rounded-xl ${badgeBg} text-white text-center shrink-0">
-              <div class="text-xl font-extrabold leading-none">${d.day}</div>
-              <div class="text-[10px] font-bold tracking-wider uppercase mt-1">${d.month}</div>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-ochre-dark">🕒 ${ev.time}</div>
-              <h3 class="font-serif font-bold text-base sm:text-lg text-navy mt-0.5">${title}</h3>
-              <p class="text-xs sm:text-sm text-navy/75 mt-1">📍 ${place}</p>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleAddEventForm() {
-      document.getElementById('add-event-panel').classList.toggle('hidden');
-    }
-
-    function handleAddEvent(e) {
-      e.preventDefault();
-      agendaItems.push({
-        id: Date.now(),
-        date: document.getElementById('ev-date').value,
-        time: document.getElementById('ev-time').value,
-        title: document.getElementById('ev-title').value,
-        place: document.getElementById('ev-place').value
+      closeBanner.addEventListener('click', () => {
+        banner.classList.add('hidden');
       });
-      localStorage.setItem('avv_agenda_mollet_v1', JSON.stringify(agendaItems));
-      renderAgenda();
-      document.getElementById('new-event-form').reset();
-      toggleAddEventForm();
-      showToast(I18N[lang].toast_event_ok);
-    }
 
-    function resetDefaultEvents() {
-      agendaItems = [...DEFAULT_AGENDA];
-      localStorage.setItem('avv_agenda_mollet_v1', JSON.stringify(agendaItems));
-      renderAgenda();
-    }
+      reiButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          reiButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          reiSeleccionat = btn.getAttribute('data-rei') || 'Melcior';
+          actualizarVistaPrevia();
+        });
+      });
 
-    // Clubs temàtics i formulari simple d'idees de cursos
-    function selectClubSuggestion(text) {
-      const input = document.getElementById('idea-titol');
-      if (input) {
-        input.value = text;
-        input.focus();
+      compButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          compButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          comportamentSeleccionat = btn.getAttribute('data-comportament') || 'Molt bé';
+          actualizarVistaPrevia();
+        });
+      });
+
+      function aplicarAjustFoto() {
+        const zoom = Number(fotoZoomInput.value) || 100;
+        const posX = Number(fotoPosXInput.value) || 0;
+        const posY = Number(fotoPosYInput.value) || 0;
+
+        fotoZoomVal.textContent = `${zoom}%`;
+
+        if (posX < -15) {
+          fotoXVal.textContent = 'Esquerra';
+        } else if (posX > 15) {
+          fotoXVal.textContent = 'Dreta';
+        } else {
+          fotoXVal.textContent = 'Centre';
+        }
+
+        if (posY < -15) {
+          fotoYVal.textContent = 'Amunt';
+        } else if (posY > 15) {
+          fotoYVal.textContent = 'Avall';
+        } else {
+          fotoYVal.textContent = 'Centre';
+        }
+
+        const scale = zoom / 100;
+        const cx = 130;
+        const cy = 155;
+        const transformStr = `translate(${posX}, ${posY}) translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})`;
+
+        prevFotoImg.setAttribute('transform', transformStr);
+        miniFotoImg.setAttribute('transform', transformStr);
       }
-    }
 
-    function handleIdeaCursoSubmit(e) {
-      e.preventDefault();
-      const rol = document.querySelector('input[name="rol_curso"]:checked').value;
-      const titol = document.getElementById('idea-titol').value.trim();
-      const nom = document.getElementById('idea-nom').value.trim();
-      const contacte = document.getElementById('idea-contacte').value.trim();
-      const comentari = document.getElementById('idea-comentari').value.trim();
+      function actualizarVistaPrevia() {
+        const nom = nomInput.value.trim();
+        const edat = edatInput.value.trim();
+        const r1 = regal1Input.value.trim();
+        const r2 = regal2Input.value.trim();
+        const r3 = regal3Input.value.trim();
 
-      const modal = document.getElementById('info-modal');
-      const title = document.getElementById('modal-title');
-      const body = document.getElementById('modal-body');
-      const ext = document.getElementById('modal-ext-link');
+        if (reiSeleccionat === 'Tots tres Reis') {
+          prevTitolRei.textContent = "Estimats Reis d'Orient,";
+        } else {
+          prevTitolRei.textContent = `Estimat Rei ${reiSeleccionat},`;
+        }
 
-      title.textContent = lang === 'ca' ? "Proposta de Curs / Club Rebuda" : "Propuesta de Curso / Club Recibida";
-      ext.href = LINKS.formCursos;
-      ext.classList.remove('hidden');
+        prevNom.textContent = nom || 'el teu nom';
+        prevFirma.textContent = nom || 'El teu nom';
 
-      body.innerHTML = `
-        <p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Gràcies per proposar una idea per al barri!' : '¡Gracias por proponer una idea para el barrio!'}</p>
-        <div class="space-y-1.5 text-xs sm:text-sm bg-cream p-4 rounded-xl border border-cream-border">
-          <div><strong>${lang === 'ca' ? 'Participació:' : 'Participación:'}</strong> ${rol}</div>
-          <div><strong>${lang === 'ca' ? 'Idea / Club:' : 'Idea / Club:'}</strong> ${titol}</div>
-          ${nom ? `<div><strong>${lang === 'ca' ? 'Nom:' : 'Nombre:'}</strong> ${nom}</div>` : ''}
-          ${contacte ? `<div><strong>${lang === 'ca' ? 'Contacte:' : 'Contacto:'}</strong> ${contacte}</div>` : ''}
-          ${comentari ? `<div><strong>${lang === 'ca' ? 'Suggeriment de dia / comentari:' : 'Sugerencia de día / comentario:'}</strong> ${comentari}</div>` : ''}
-        </div>
-      `;
+        if (edat !== '') {
+          const unitat = Number(edat) === 1 ? 'any' : 'anys';
+          prevEdatText.innerHTML = `, tinc <strong class="font-bold text-royalNight">${edat} ${unitat}</strong>`;
+        } else {
+          prevEdatText.textContent = '';
+        }
 
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('idea-curso-form').reset();
-      showToast(I18N[lang].toast_idea_ok);
-    }
+        if (comportamentSeleccionat === "M'he esforçat molt") {
+          prevComportament.textContent = 'molt bé i m’he esforçat molt';
+        } else {
+          prevComportament.textContent = comportamentSeleccionat.toLowerCase();
+        }
 
-    // Formulari simplificat de socis (només les 3 categories)
-    function toggleMecenesAmount() {
-      const checked = document.querySelector('input[name="categoria_soci"]:checked').value;
-      const box = document.getElementById('mecenes-extra-box');
-      if (checked.includes('Mecenes')) {
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-        document.getElementById('mecenes-import').value = '';
+        prevRegal1.textContent = r1 || 'El meu primer desig...';
+        prevRegal2.textContent = r2 || 'El meu segon desig...';
+        prevRegal3.textContent = r3 || 'El meu tercer desig...';
+
+        aplicarAjustFoto();
       }
-    }
 
-    function handleSimpleSociSubmit(e) {
-      e.preventDefault();
-      const cat = document.querySelector('input[name="categoria_soci"]:checked').value;
-      const extra = document.getElementById('mecenes-import').value.trim();
+      function establirFoto(dataUrl) {
+        if (dataUrl) {
+          prevFotoImg.setAttribute('href', dataUrl);
+          prevFotoImg.classList.remove('hidden');
+          prevFotoVacio.classList.add('hidden');
 
-      const modal = document.getElementById('info-modal');
-      const title = document.getElementById('modal-title');
-      const body = document.getElementById('modal-body');
-      const ext = document.getElementById('modal-ext-link');
+          miniFotoImg.setAttribute('href', dataUrl);
+          miniFotoImg.classList.remove('hidden');
+          miniFotoPlaceholder.classList.add('hidden');
 
-      title.textContent = lang === 'ca' ? "Modalitat Seleccionada" : "Modalidad Seleccionada";
-      ext.href = LINKS.formSocis;
-      ext.classList.remove('hidden');
+          btnQuitarFoto.classList.remove('hidden');
+        } else {
+          prevFotoImg.setAttribute('href', '');
+          prevFotoImg.classList.add('hidden');
+          prevFotoVacio.classList.remove('hidden');
 
-      body.innerHTML = `
-        <p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Has seleccionat la categoria:' : 'Has seleccionado la categoría:'}</p>
-        <div class="p-4 rounded-xl bg-cream border border-cream-border text-sm">
-          <div><strong>${lang === 'ca' ? 'Categoria:' : 'Categoría:'}</strong> ${cat}</div>
-          ${cat.includes('Mecenes') && extra ? `<div class="mt-1"><strong>${lang === 'ca' ? 'Donació extra:' : 'Donación extra:'}</strong> ${extra} €</div>` : ''}
-        </div>
-      `;
+          miniFotoImg.setAttribute('href', '');
+          miniFotoImg.classList.add('hidden');
+          miniFotoPlaceholder.classList.remove('hidden');
 
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      showToast(I18N[lang].toast_soci_ok);
-    }
-
-    function closeInfoModal() {
-      const modal = document.getElementById('info-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+          fotoInput.value = '';
+          fotoZoomInput.value = '100';
+          fotoPosXInput.value = '0';
+          fotoPosYInput.value = '0';
+          btnQuitarFoto.classList.add('hidden');
+        }
+        aplicarAjustFoto();
       }
-    }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-label').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2600);
-    }
+      fotoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          mostrarAvis('Si us plau, selecciona un fitxer d’imatge vàlid.', 'error');
+          fotoInput.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const result = e.target && e.target.result;
+          if (typeof result === 'string') {
+            fotoZoomInput.value = '100';
+            fotoPosXInput.value = '0';
+            fotoPosYInput.value = '0';
+            establirFoto(result);
+            mostrarAvis('Fotografia afegida dins la corona reial! Pots ajustar el zoom i la posició si vols.', 'success');
+          }
+        };
+        reader.onerror = () => {
+          mostrarAvis('No s’ha pogut llegir la fotografia seleccionada.', 'error');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnQuitarFoto.addEventListener('click', () => {
+        establirFoto('');
+        mostrarAvis('Fotografia eliminada de la carta.', 'info');
+      });
+
+      btnCentrarFoto.addEventListener('click', () => {
+        fotoZoomInput.value = '100';
+        fotoPosXInput.value = '0';
+        fotoPosYInput.value = '0';
+        aplicarAjustFoto();
+      });
+
+      [
+        nomInput,
+        edatInput,
+        regal1Input,
+        regal2Input,
+        regal3Input,
+        fotoZoomInput,
+        fotoPosXInput,
+        fotoPosYInput,
+      ].forEach((el) => {
+        el.addEventListener('input', actualizarVistaPrevia);
+        el.addEventListener('change', actualizarVistaPrevia);
+      });
+
+      btnReiniciar.addEventListener('click', () => {
+        document.getElementById('carta-form').reset();
+
+        reiButtons.forEach((b) => b.classList.remove('selected'));
+        reiButtons[0].classList.add('selected');
+        reiSeleccionat = 'Melcior';
+
+        compButtons.forEach((b) => b.classList.remove('selected'));
+        compButtons[0].classList.add('selected');
+        comportamentSeleccionat = 'Molt bé';
+
+        establirFoto('');
+        actualizarVistaPrevia();
+        mostrarAvis('Formulari reiniciat. Ja pots preparar una nova carta!', 'info');
+      });
+
+      function llancarImpressio() {
+        actualizarVistaPrevia();
+        mostrarAvis('Preparant la carta en 1 sol full A4 per desar en PDF o imprimir...', 'info');
+        window.setTimeout(() => {
+          try {
+            window.print();
+          } catch (err) {
+            mostrarAvis('No s’ha pogut obrir la finestra d’impressió.', 'error');
+          }
+        }, 120);
+      }
+
+      btnImprimir.addEventListener('click', llancarImpressio);
+      btnImprimirBottom.addEventListener('click', llancarImpressio);
+
+      actualizarVistaPrevia();
+    })();
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("Fixed single-page A4 print layout in index.html")
